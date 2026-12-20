@@ -1,0 +1,70 @@
+# Default LLM presets, models, and pricing table (overridable via .proveit.yml)
+default_provider: gemini
+
+providers:
+  gemini:
+    kind: openai_compatible
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    default_fast_model: gemini-2.5-flash-lite
+    default_strong_model: gemini-2.5-flash
+    supports_native_tools: true
+    default_rpm: 10
+    is_local: false
+
+  ollama:
+    kind: openai_compatible
+    base_url: http://localhost:11434/v1
+    api_key_env: null
+    default_fast_model: qwen3.5:4b
+    default_strong_model: qwen2.5-coder:7b
+    supports_native_tools: false
+    default_rpm: null
+    is_local: true
+
+  openai:
+    kind: openai_compatible
+    base_url: null
+    api_key_env: OPENAI_API_KEY
+    default_fast_model: gpt-4o-mini
+    default_strong_model: gpt-4o
+    supports_native_tools: true
+    default_rpm: null
+    is_local: false
+
+  anthropic:
+    kind: anthropic
+    base_url: null
+    api_key_env: ANTHROPIC_API_KEY
+    default_fast_model: claude-haiku-4-5
+    default_strong_model: claude-sonnet-4-5
+    supports_native_tools: true
+    default_rpm: null
+    is_local: false
+
+# Pricing per 1M tokens in USD (update if provider rates or tiers change)
+pricing:
+  gemini-2.5-flash-lite:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  gemini-2.5-flash:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  qwen3.5:4b:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  qwen2.5-coder:7b:
+    input_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+  gpt-4o-mini:
+    input_per_1m_usd: 0.15
+    output_per_1m_usd: 0.60
+  gpt-4o:
+    input_per_1m_usd: 2.50
+    output_per_1m_usd: 10.00
+  claude-haiku-4-5:
+    input_per_1m_usd: 0.80
+    output_per_1m_usd: 4.00
+  claude-sonnet-4-5:
+    input_per_1m_usd: 3.00
+    output_per_1m_usd: 15.00

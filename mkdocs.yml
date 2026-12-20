@@ -1,0 +1,60 @@
+site_name: ProveIt
+site_description: An AI agent for your codebase that proves what it says.
+repo_url: https://github.com/roohi147/proveit
+repo_name: roohi147/proveit
+copyright: Apache-2.0 License
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - fenced_code
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Quickstart (< 5 min): quickstart.md
+  - Core Engine:
+      - How Ask Works: how-ask-works.md
+      - How Proofs Work: how-proofs-work.md
+      - Architecture: architecture.md
+      - Design Decisions: DESIGN_DECISIONS.md
+  - Usage & Setup:
+      - Configuration Reference: configuration.md
+      - GitHub Action: github-action.md
+      - VS Code Extension: vscode-extension.md
+      - Self-Hosted App Mode: app-mode.md
+      - Cost & Free-Tier Guide: cost-and-free-tier.md
+      - WSL2 & Local Setup: dev-setup.md
+  - Quality & Benchmarks:
+      - Evaluation Results: evaluation.md
+      - ProveBench & Trust Score: bench.md
+      - Related Work: related-work.md
+  - Security & Operations:
+      - Threat Model: threat-model.md
+      - Sandbox Security: security.md
+      - Privacy: privacy.md
+      - FAQ & Troubleshooting: faq.md

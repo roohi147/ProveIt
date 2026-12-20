@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0",
+  "repo_name": "jd/tenacity",
+  "commit_sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+  "generated_at": "2026-12-20T13:04:37.462149+00:00",
+  "provider_label": "offline-scripted-pipeline (0 live LLM calls)",
+  "trust_score": 85,
+  "review_score": 100,
+  "ask_score": 70,
+  "tier": "High",
+  "review_summary": {
+    "schema_version": "1.0",
+    "run_id": "trust-jd_tenacity-72a0d432",
+    "manifest_name": "jd/tenacity",
+    "ablation_name": "full_proof",
+    "provider_label": "offline-scripted-pipeline (0 live LLM calls)",
+    "tolerance_lines": 3,
+    "cutoff_date": "2025-03-01",
+    "created_at": "2026-12-20T13:04:36.461668+00:00",
+    "overall": {
+      "cases": 7,
+      "bug_cases": 4,
+      "clean_cases": 3,
+      "recall": 1.0,
+      "recall_ci": {
+        "mean": 1.0,
+        "low_95": 1.0,
+        "high_95": 1.0,
+        "n": 4
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 3
+      },
+      "proven_rate": 1.0,
+      "hallucination_discard_rate": 0.7143,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 1624.05
+    },
+    "after_cutoff": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "before_cutoff": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "synthetic_mutation": {
+      "cases": 7,
+      "bug_cases": 4,
+      "clean_cases": 3,
+      "recall": 1.0,
+      "recall_ci": {
+        "mean": 1.0,
+        "low_95": 1.0,
+        "high_95": 1.0,
+        "n": 4
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 3
+      },
+      "proven_rate": 1.0,
+      "hallucination_discard_rate": 0.7143,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 1624.05
+    },
+    "szz_split": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "total_requests": 11,
+    "total_tokens": 5010,
+    "total_cost_usd": 0.0,
+    "ablations": [
+      {
+        "name": "full_proof",
+        "description": "Full differential review + proof pipeline",
+        "recall": 1.0,
+        "fp_per_clean_pr": 0.0,
+        "proven_rate": 1.0,
+        "hallucination_discard_rate": 0.7143,
+        "mean_cost_usd": 0.0,
+        "mean_latency_ms": 1624.05
+      }
+    ],
+    "limitations": [
+      "SZZ blame attribution carries label noise: bug-fix commits can blame refactoring lines or miss pure-addition bug fixes without deleted anchors; shallow clones require unshallowing.",
+      "AST mutations test localized injected faults and are easier than cross-file semantic bugs.",
+      "Small/free-tier sample sizes yield wide bootstrap CIs; ignore small noisy deltas.",
+      "ProveBench v1 targets Python only; JS/TS differential proof benchmarking is out of scope.",
+      "Offline scripted mode (`FakeLLM`) validates the deterministic guard/proof/policy pipeline, not live LLM recall."
+    ],
+    "outcomes": [
+      {
+        "case_id": "jd_tenacity-mut-arithmetic_swap-001",
+        "repo": "jd/tenacity",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1827.51,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in RetryCallState.seconds_since_start"
+        ]
+      },
+      {
+        "case_id": "jd_tenacity-mut-comparison_negate-002",
+        "repo": "jd/tenacity",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1953.62,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in Future.failed"
+        ]
+      },
+      {
+        "case_id": "jd_tenacity-mut-boolean_flip-003",
+        "repo": "jd/tenacity",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1885.27,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in retry"
+        ]
+      },
+      {
+        "case_id": "jd_tenacity-mut-boundary_shift-004",
+        "repo": "jd/tenacity",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 2661.99,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in BaseRetrying.begin"
+        ]
+      },
+      {
+        "case_id": "jd_tenacity-clean-doc-001",
+        "repo": "jd/tenacity",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 994.4,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      },
+      {
+        "case_id": "jd_tenacity-clean-doc-002",
+        "repo": "jd/tenacity",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 1006.28,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      },
+      {
+        "case_id": "jd_tenacity-clean-doc-003",
+        "repo": "jd/tenacity",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 1039.28,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      }
+    ]
+  },
+  "ask_summary": {
+    "questions_total": 8,
+    "retrieval_recall": 0.5,
+    "retrieval_recall_ci": {
+      "mean": 0.5,
+      "low_95": 0.125,
+      "high_95": 0.875,
+      "n": 8
+    },
+    "mrr": 0.3542,
+    "citation_verified_rate": 1.0,
+    "citation_ci": {
+      "mean": 1.0,
+      "low_95": 1.0,
+      "high_95": 1.0,
+      "n": 8
+    },
+    "mean_latency_ms": 75.34,
+    "mode_label": "deterministic-citation-check",
+    "items": [
+      {
+        "item_id": "jd_tenacity-explain-004",
+        "category": "explain",
+        "question": "What does `copy` in `tenacity/__init__.py` do?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 115.68
+      },
+      {
+        "item_id": "jd_tenacity-explain-005",
+        "category": "explain",
+        "question": "What does `statistics` in `tenacity/__init__.py` do?",
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 28.0
+      },
+      {
+        "item_id": "jd_tenacity-explain-006",
+        "category": "explain",
+        "question": "What does `wraps` in `tenacity/__init__.py` do?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 37.45
+      },
+      {
+        "item_id": "jd_tenacity-locate-001",
+        "category": "locate",
+        "question": "Where is `copy` defined in `jd/tenacity`?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 165.68
+      },
+      {
+        "item_id": "jd_tenacity-locate-002",
+        "category": "locate",
+        "question": "Where is `statistics` defined in `jd/tenacity`?",
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 19.72
+      },
+      {
+        "item_id": "jd_tenacity-locate-003",
+        "category": "locate",
+        "question": "Where is `wraps` defined in `jd/tenacity`?",
+        "recall_at_k": 1.0,
+        "mrr": 0.3333333333333333,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 19.77
+      },
+      {
+        "item_id": "jd_tenacity-cross_file-007",
+        "category": "cross_file",
+        "question": "Which external functions call `get_callback_name` defined in `tenacity/_utils.py`?",
+        "recall_at_k": 1.0,
+        "mrr": 1.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 118.41
+      },
+      {
+        "item_id": "jd_tenacity-cross_file-008",
+        "category": "cross_file",
+        "question": "Which external functions call `sleep` defined in `tenacity/nap.py`?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 98.01
+      }
+    ]
+  },
+  "badge_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"161\" height=\"20\" role=\"img\" aria-label=\"ProveIt Trust: 85/100\">\n  <linearGradient id=\"s\" x2=\"0\" y2=\"100%\">\n    <stop offset=\"0\" stop-color=\"#bbb\" stop-opacity=\".1\"/>\n    <stop offset=\"1\" stop-opacity=\".1\"/>\n  </linearGradient>\n  <clipPath id=\"r\"><rect width=\"161\" height=\"20\" rx=\"3\" fill=\"#fff\"/></clipPath>\n  <g clip-path=\"url(#r)\">\n    <rect width=\"105\" height=\"20\" fill=\"#555\"/>\n    <rect x=\"105\" width=\"56\" height=\"20\" fill=\"#2ea043\"/>\n    <rect width=\"161\" height=\"20\" fill=\"url(#s)\"/>\n  </g>\n  <g fill=\"#fff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\">\n    <text x=\"52.5\" y=\"14\">ProveIt Trust</text>\n    <text x=\"133.0\" y=\"14\" font-weight=\"bold\">85/100</text>\n  </g>\n</svg>\n",
+  "badge_markdown": "![ProveIt Trust Score (85/100)](trust_badge.svg)",
+  "warnings": [
+    "jd/tenacity: repository has shallow/single-commit history (1 commit); SZZ requires multi-commit history."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "points": [
+    {
+      "threshold": 0.7,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 1.0,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 1.0,
+      "guarded_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 1.0,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 1.0,
+      "guarded_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 1.0,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 1.0,
+      "guarded_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 1.0,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 0.8,
+      "guarded_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 1.0,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 0.56,
+      "guarded_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "positive_pairs": 25,
+      "negative_pairs": 25,
+      "raw_hit_rate": 0.16,
+      "guarded_hit_rate": 0.0,
+      "raw_false_hit_rate": 0.24,
+      "guarded_false_hit_rate": 0.0
+    }
+  ],
+  "recommended_threshold": 0.7,
+  "paraphrase_mean_similarity": 0.9348,
+  "negative_mean_similarity": 0.9033
+}

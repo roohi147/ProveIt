@@ -1,0 +1,45 @@
+## ProveIt PR Review — Verdict: `{{ policy.verdict.value }}`
+
+Commit range: `{{ base_sha[:10] }}`..`{{ head_sha[:10] }}`{% if pr_summary %} — {{ pr_summary }}{% endif %}
+
+### Evidence Summary
+| Evidence Level | Count |
+|---|---:|
+| `PROVEN` (executed differential/contract test) | {{ policy.counts_by_level.get("PROVEN", 0) }} |
+| `CONFIRMED` (static check / call-graph reachability) | {{ policy.counts_by_level.get("CONFIRMED", 0) }} |
+| `UNVERIFIED` (LLM hypothesis only) | {{ policy.counts_by_level.get("UNVERIFIED", 0) }} |
+
+{% if inline_items %}
+### Top Findings
+{% for item in inline_items %}
+- **[{{ item.finding.evidence_level.value }}]** `{{ item.finding.file }}:{{ item.finding.start_line }}-{{ item.finding.end_line }}` ({{ item.finding.severity.value }}/{{ item.finding.category.value }}) — {{ item.finding.title }}{% if item.proof and item.proof.repro_command %} · Repro: `{{ item.proof.repro_command }}`{% endif %}{{ "\n" }}
+{% endfor %}
+{% endif %}
+
+{% if policy.summary_only_findings %}
+### Additional Eligible Findings ({{ policy.summary_only_findings | length }})
+{% for f in policy.summary_only_findings %}
+- **[{{ f.evidence_level.value }}]** `{{ f.file }}:{{ f.start_line }}-{{ f.end_line }}` — {{ f.title }}
+{% endfor %}
+{% endif %}
+
+{% if policy.collapsed_unverified %}
+<details>
+<summary>Collapsed UNVERIFIED observations ({{ policy.collapsed_unverified | length }})</summary>
+
+{% for f in policy.collapsed_unverified %}
+- `{{ f.file }}:{{ f.start_line }}-{{ f.end_line }}` ({{ f.category.value }}): {{ f.title }} — {{ f.summary }}
+{% endfor %}
+
+</details>
+{% elif policy.dropped_unverified_count > 0 %}
+*(Dropped {{ policy.dropped_unverified_count }} `UNVERIFIED` observation(s) per `.proveit.yml` policy.)*
+{% endif %}
+
+### What Was Checked & Skipped
+- Files reviewed: {{ reviewed_files_count }} | Skipped: {{ skipped_files_count }}{% if size_capped %} ({{ size_cap_message }}){% endif %}{{ "\n" }}
+- Blast radius: {{ blast_radius.impacted_symbols | length }} impacted symbol(s), {{ blast_radius.caller_edges | length }} direct caller(s), {{ blast_radius.related_tests | length }} related test file(s)
+- Static checks: ruff={{ "yes" if static_result.ruff_executed else "no" }}, mypy={{ "yes" if static_result.mypy_executed else "no" }}, mapped diagnostics={{ static_result.mapped_diagnostics | length }}
+{% if proof_stopped_reason %}- Proof budget stop: {{ proof_stopped_reason }}{% endif %}
+
+*Cost: ${{ "%.6f"|format(total_cost_usd) }} | Tokens: {{ total_tokens }} | Latency: {{ "%.1f"|format(total_latency_ms) }}ms | Prompt: {{ prompt_version or "n/a" }}*

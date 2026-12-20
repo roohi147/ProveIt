@@ -1,0 +1,9 @@
+Your previous `DraftProofTest` failed before proving anything because the test itself had a syntax, import, AST-safety, or fixture error.
+Fix ONLY the test so it compiles cleanly, obeys AST safety rules, imports properly, and exercises `{{ exercised_symbol }}`.
+
+RULES:
+1. Allowed imports ONLY: safe Python stdlib, `pytest`, declared deps, and this repository's modules.
+2. Never import `socket`, `http`, `urllib`, `subprocess`, `shutil`, `ctypes`, or use paths outside `/tmp`.
+3. Address every error reported below cleanly.
+
+Return valid JSON matching `DraftProofTest`.

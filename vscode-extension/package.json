@@ -1,0 +1,137 @@
+{
+  "name": "proveit-vscode",
+  "displayName": "ProveIt — Verifiable Codebase Q&A & Review",
+  "description": "Ask questions with verified citations & sandboxed execution checks, and review local changes with deterministic proof levels.",
+  "version": "0.1.0",
+  "publisher": "roohi147",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/roohi147/proveit.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Linters",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onView:proveit.askView",
+    "onCommand:proveit.reviewChanges",
+    "onCommand:proveit.setApiKey",
+    "onCommand:proveit.reindex",
+    "onCommand:proveit.ask"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "proveit",
+          "title": "ProveIt",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "proveit": [
+        {
+          "type": "webview",
+          "id": "proveit.askView",
+          "name": "Ask ProveIt"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "proveit.ask",
+        "title": "ProveIt: Ask About Workspace"
+      },
+      {
+        "command": "proveit.reviewChanges",
+        "title": "ProveIt: Review my changes"
+      },
+      {
+        "command": "proveit.setApiKey",
+        "title": "ProveIt: Set Provider API Key (SecretStorage)"
+      },
+      {
+        "command": "proveit.reindex",
+        "title": "ProveIt: Reindex Workspace"
+      },
+      {
+        "command": "proveit.clearDiagnostics",
+        "title": "ProveIt: Clear Review Findings"
+      }
+    ],
+    "configuration": {
+      "title": "ProveIt",
+      "properties": {
+        "proveit.provider": {
+          "type": "string",
+          "enum": [
+            "gemini",
+            "ollama",
+            "openai",
+            "anthropic"
+          ],
+          "default": "gemini",
+          "description": "LLM provider preset used by ProveIt."
+        },
+        "proveit.fastModel": {
+          "type": "string",
+          "default": "",
+          "description": "Optional fast model override (empty uses preset default)."
+        },
+        "proveit.strongModel": {
+          "type": "string",
+          "default": "",
+          "description": "Optional strong model override (empty uses preset default)."
+        },
+        "proveit.localOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "When true, refuse non-localhost LLM providers (Ollama offline mode)."
+        },
+        "proveit.baseRef": {
+          "type": "string",
+          "default": "HEAD",
+          "description": "Default base git ref used by 'ProveIt: Review my changes'."
+        },
+        "proveit.executablePath": {
+          "type": "string",
+          "default": "proveit",
+          "description": "Path to the proveit CLI executable."
+        },
+        "proveit.hashEmbed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use lightweight deterministic hash embeddings instead of ONNX fastembed."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test": "npm run compile-tests && node --test dist-test/test/client.test.js",
+    "test:electron": "npm run build && npm run compile-tests && node dist-test/test/runTest.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.15.0",
+    "typescript": "^5.6.3"
+  }
+}

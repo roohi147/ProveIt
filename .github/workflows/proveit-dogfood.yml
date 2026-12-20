@@ -1,0 +1,58 @@
+name: ProveIt Dogfood Review & Ask
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  proveit-pr-review:
+    # Fork-safe: auto-run ONLY when PR originates in the base repository itself.
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head with full history for merge-base diff
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run ProveIt Action
+        uses: ./
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          provider: gemini
+          run_proofs: "false"
+          run_static: "false"
+
+  proveit-slash-command:
+    # Maintainer-triggered /proveit ask <question> or /proveit review on PRs/issues.
+    if: >-
+      github.event_name == 'issue_comment' &&
+      startsWith(github.event.comment.body, '/proveit') &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run ProveIt Slash Command
+        uses: ./
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          provider: gemini
+          run_proofs: "false"
+          run_static: "false"

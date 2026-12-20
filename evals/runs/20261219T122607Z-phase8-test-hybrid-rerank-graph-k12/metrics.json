@@ -1,0 +1,5028 @@
+{
+  "run_id": "20261219T122607Z-phase8-test-hybrid-rerank-graph-k12",
+  "name": "phase8-test-hybrid-rerank-graph-k12",
+  "timestamp": "2026-12-19T12:26:07.797839+00:00",
+  "config_hash": "c92f73bf0409",
+  "git_sha": "unknown",
+  "model_ids": {
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+  },
+  "prompt_versions": {},
+  "dataset_version": "ask_qa_v1_candidates",
+  "split": "test",
+  "mode": "hybrid_rerank_graph",
+  "metrics": {
+    "n_items": 89,
+    "n_answerable": 79,
+    "n_unanswerable": 10,
+    "recall_at_k": {
+      "mean": 0.8734,
+      "low_95": 0.8101,
+      "high_95": 0.9367,
+      "n": 79
+    },
+    "mrr": {
+      "mean": 0.7067,
+      "low_95": 0.6306,
+      "high_95": 0.7812,
+      "n": 79
+    },
+    "answer_correctness": null,
+    "citation_precision": null,
+    "abstention_precision": null,
+    "abstention_recall": null,
+    "exec_check_success_rate": null,
+    "cache_hit_rate": 0.0,
+    "cache_false_hit_rate": 0.0,
+    "cost_per_query_usd": 0.0,
+    "latency_p50_ms": 3224.89,
+    "latency_p95_ms": 5576.13
+  },
+  "items": [
+    {
+      "item_id": "httpx-008",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_api.py",
+          "start_line": 364,
+          "end_line": 402
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 673,
+          "end_line": 678
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 3,
+          "end_line": 37
+        },
+        {
+          "file": "docs/advanced/extensions.md",
+          "start_line": 1,
+          "end_line": 31
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1197,
+          "end_line": 1232
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1912,
+          "end_line": 1947
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 208,
+          "end_line": 209
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 38,
+          "end_line": 43
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2092.87,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-009",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_api.py",
+          "start_line": 405,
+          "end_line": 438
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 389,
+          "end_line": 399
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 845,
+          "end_line": 850
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 3,
+          "end_line": 37
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 178,
+          "end_line": 191
+        },
+        {
+          "file": "httpx/_models.py",
+          "start_line": 328,
+          "end_line": 344
+        },
+        {
+          "file": "docs/advanced/extensions.md",
+          "start_line": 1,
+          "end_line": 31
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1234,
+          "end_line": 1261
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2328.6,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-010",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 22,
+          "end_line": 37
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 38,
+          "end_line": 60
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 62,
+          "end_line": 85
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 87,
+          "end_line": 110
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 135,
+          "end_line": 137
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 122,
+          "end_line": 123
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 157,
+          "end_line": 167
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 193,
+          "end_line": 222
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 1589.89,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-011",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 22,
+          "end_line": 37
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 62,
+          "end_line": 85
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 38,
+          "end_line": 60
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 87,
+          "end_line": 110
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 135,
+          "end_line": 137
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 930,
+          "end_line": 962
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 122,
+          "end_line": 123
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 157,
+          "end_line": 167
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 1718.36,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-019",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 128,
+          "end_line": 145
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1065,
+          "end_line": 1092
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1780,
+          "end_line": 1807
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 210,
+          "end_line": 243
+        },
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 146,
+          "end_line": 178
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 352,
+          "end_line": 357
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 94,
+          "end_line": 111
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 178,
+          "end_line": 191
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2385.8,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-020",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1094,
+          "end_line": 1121
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1809,
+          "end_line": 1836
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 246,
+          "end_line": 279
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 38,
+          "end_line": 43
+        },
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 128,
+          "end_line": 145
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 178,
+          "end_line": 191
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 594,
+          "end_line": 638
+        },
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 58,
+          "end_line": 91
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2038.54,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-021",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 51,
+          "end_line": 75
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1123,
+          "end_line": 1158
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 103,
+          "end_line": 122
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1838,
+          "end_line": 1873
+        },
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 134,
+          "end_line": 171
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 90,
+          "end_line": 106
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 282,
+          "end_line": 320
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 196,
+          "end_line": 201
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2321.23,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-022",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1160,
+          "end_line": 1195
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1875,
+          "end_line": 1910
+        },
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 51,
+          "end_line": 75
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 3,
+          "end_line": 37
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 323,
+          "end_line": 361
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 94,
+          "end_line": 111
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 352,
+          "end_line": 357
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1036,
+          "end_line": 1063
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2310.24,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-028",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1594,
+          "end_line": 1643
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1485,
+          "end_line": 1540
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1780,
+          "end_line": 1807
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1875,
+          "end_line": 1910
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 879,
+          "end_line": 928
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1838,
+          "end_line": 1873
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1751,
+          "end_line": 1778
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1912,
+          "end_line": 1947
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3612.63,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-029",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1751,
+          "end_line": 1778
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1036,
+          "end_line": 1063
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1875,
+          "end_line": 1910
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1780,
+          "end_line": 1807
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1542,
+          "end_line": 1592
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1809,
+          "end_line": 1836
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1949,
+          "end_line": 1976
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1485,
+          "end_line": 1540
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4308.0,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-030",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1780,
+          "end_line": 1807
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1065,
+          "end_line": 1092
+        },
+        {
+          "file": "httpx/_api.py",
+          "start_line": 210,
+          "end_line": 243
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1751,
+          "end_line": 1778
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1875,
+          "end_line": 1910
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1542,
+          "end_line": 1592
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1485,
+          "end_line": 1540
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1912,
+          "end_line": 1947
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5649.57,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-036",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 339,
+          "end_line": 386
+        },
+        {
+          "file": "httpx/_main.py",
+          "start_line": 251,
+          "end_line": 270
+        },
+        {
+          "file": "docs/advanced/clients.md",
+          "start_line": 179,
+          "end_line": 233
+        },
+        {
+          "file": "httpx/_main.py",
+          "start_line": 473,
+          "end_line": 506
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 129,
+          "end_line": 147
+        },
+        {
+          "file": "httpx/_models.py",
+          "start_line": 855,
+          "end_line": 857
+        },
+        {
+          "file": "httpx/_models.py",
+          "start_line": 876,
+          "end_line": 882
+        },
+        {
+          "file": "httpx/_models.py",
+          "start_line": 884,
+          "end_line": 905
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4066.01,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-037",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1001,
+          "end_line": 1034
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1717,
+          "end_line": 1749
+        },
+        {
+          "file": "docs/api.md",
+          "start_line": 90,
+          "end_line": 106
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 771,
+          "end_line": 825
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1065,
+          "end_line": 1092
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1036,
+          "end_line": 1063
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1485,
+          "end_line": 1540
+        },
+        {
+          "file": "httpx/_client.py",
+          "start_line": 1780,
+          "end_line": 1807
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5471.75,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-038",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.25,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 38,
+          "end_line": 60
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 22,
+          "end_line": 37
+        },
+        {
+          "file": "docs/advanced/authentication.md",
+          "start_line": 87,
+          "end_line": 166
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 193,
+          "end_line": 222
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 62,
+          "end_line": 85
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 135,
+          "end_line": 137
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 87,
+          "end_line": 110
+        },
+        {
+          "file": "httpx/_auth.py",
+          "start_line": 157,
+          "end_line": 167
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4444.91,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-044",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 116,
+          "end_line": 122
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 352,
+          "end_line": 357
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 77,
+          "end_line": 80
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 636,
+          "end_line": 649
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 182,
+          "end_line": 189
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1005,
+          "end_line": 1011
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 400,
+          "end_line": 410
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 545,
+          "end_line": 549
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2982.76,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-045",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.2,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 436,
+          "end_line": 444
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 673,
+          "end_line": 678
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 136,
+          "end_line": 144
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 170,
+          "end_line": 175
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 123,
+          "end_line": 129
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 743,
+          "end_line": 748
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 806,
+          "end_line": 816
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 711,
+          "end_line": 720
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2129.57,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-046",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 436,
+          "end_line": 444
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 673,
+          "end_line": 678
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 136,
+          "end_line": 144
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 170,
+          "end_line": 175
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 123,
+          "end_line": 129
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 743,
+          "end_line": 748
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 806,
+          "end_line": 816
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 711,
+          "end_line": 720
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2737.41,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-051",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_urlparse.py",
+          "start_line": 1,
+          "end_line": 157
+        },
+        {
+          "file": "README.md",
+          "start_line": 122,
+          "end_line": 147
+        },
+        {
+          "file": "docs/advanced/proxies.md",
+          "start_line": 1,
+          "end_line": 7
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 8,
+          "end_line": 27
+        },
+        {
+          "file": "docs/advanced/transports.md",
+          "start_line": 5,
+          "end_line": 37
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 105,
+          "end_line": 127
+        },
+        {
+          "file": "docs/troubleshooting.md",
+          "start_line": 53,
+          "end_line": 63
+        },
+        {
+          "file": "docs/contributing.md",
+          "start_line": 12,
+          "end_line": 39
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5784.22,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "httpx-052",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "httpx/_urlparse.py",
+          "start_line": 348,
+          "end_line": 392
+        },
+        {
+          "file": "docs/compatibility.md",
+          "start_line": 8,
+          "end_line": 27
+        },
+        {
+          "file": "docs/troubleshooting.md",
+          "start_line": 53,
+          "end_line": 63
+        },
+        {
+          "file": "httpx/_main.py",
+          "start_line": 273,
+          "end_line": 284
+        },
+        {
+          "file": "httpx/_main.py",
+          "start_line": 287,
+          "end_line": 298
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 576,
+          "end_line": 579
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 806,
+          "end_line": 816
+        },
+        {
+          "file": "httpx/_urlparse.py",
+          "start_line": 422,
+          "end_line": 444
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5840.75,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-065",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 127,
+          "end_line": 133
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 311,
+          "end_line": 342
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 121,
+          "end_line": 125
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 36,
+          "end_line": 36
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 108,
+          "end_line": 111
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 174,
+          "end_line": 178
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 306,
+          "end_line": 309
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 153,
+          "end_line": 157
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3956.32,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-066",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 62,
+          "end_line": 78
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 979,
+          "end_line": 1009
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 561,
+          "end_line": 562
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 1015,
+          "end_line": 1016
+        },
+        {
+          "file": "typer/_click/parser.py",
+          "start_line": 1,
+          "end_line": 45
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 475,
+          "end_line": 490
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1159,
+          "end_line": 1162
+        },
+        {
+          "file": "typer/cli.py",
+          "start_line": 1,
+          "end_line": 21
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2968.29,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-067",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 81,
+          "end_line": 105
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 973,
+          "end_line": 991
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 564,
+          "end_line": 571
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 1,
+          "end_line": 42
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1,
+          "end_line": 43
+        },
+        {
+          "file": "typer/_click/_termui_impl.py",
+          "start_line": 127,
+          "end_line": 133
+        },
+        {
+          "file": "typer/_click/parser.py",
+          "start_line": 1,
+          "end_line": 45
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 618,
+          "end_line": 623
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3000.39,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-068",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 290,
+          "end_line": 308
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 694,
+          "end_line": 716
+        },
+        {
+          "file": "typer/_click/__init__.py",
+          "start_line": 1,
+          "end_line": 11
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 829,
+          "end_line": 853
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 400,
+          "end_line": 405
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 1,
+          "end_line": 42
+        },
+        {
+          "file": "typer/_click/globals.py",
+          "start_line": 1,
+          "end_line": 9
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 973,
+          "end_line": 991
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3224.89,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-076",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 419,
+          "end_line": 426
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 407,
+          "end_line": 417
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 290,
+          "end_line": 308
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 400,
+          "end_line": 405
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 93,
+          "end_line": 99
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 310,
+          "end_line": 323
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 306,
+          "end_line": 330
+        },
+        {
+          "file": "typer/_click/parser.py",
+          "start_line": 169,
+          "end_line": 169
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3384.83,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-077",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 419,
+          "end_line": 426
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1087,
+          "end_line": 1100
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 290,
+          "end_line": 308
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 407,
+          "end_line": 417
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 93,
+          "end_line": 99
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 310,
+          "end_line": 323
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 786,
+          "end_line": 796
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 106,
+          "end_line": 117
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3099.57,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-078",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 436,
+          "end_line": 446
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 428,
+          "end_line": 429
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 431,
+          "end_line": 434
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 878,
+          "end_line": 890
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 855,
+          "end_line": 867
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 455,
+          "end_line": 467
+        },
+        {
+          "file": "docs/tutorial/arguments/optional.md",
+          "start_line": 178,
+          "end_line": 238
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 869,
+          "end_line": 872
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3658.41,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-079",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 448,
+          "end_line": 452
+        },
+        {
+          "file": "typer/_click/utils.py",
+          "start_line": 153,
+          "end_line": 169
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1264,
+          "end_line": 1281
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 718,
+          "end_line": 734
+        },
+        {
+          "file": "docs/tutorial/arguments/optional.md",
+          "start_line": 178,
+          "end_line": 238
+        },
+        {
+          "file": "docs/tutorial/index.md",
+          "start_line": 43,
+          "end_line": 65
+        },
+        {
+          "file": "typer/_click/shell_completion.py",
+          "start_line": 148,
+          "end_line": 169
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 310,
+          "end_line": 323
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2918.59,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-085",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 498,
+          "end_line": 507
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 492,
+          "end_line": 496
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 436,
+          "end_line": 446
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 829,
+          "end_line": 853
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 878,
+          "end_line": 890
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 896,
+          "end_line": 914
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 108,
+          "end_line": 122
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 979,
+          "end_line": 1009
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3659.96,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-086",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 558,
+          "end_line": 562
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 463,
+          "end_line": 467
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 381,
+          "end_line": 398
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 561,
+          "end_line": 562
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 1015,
+          "end_line": 1016
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 578,
+          "end_line": 587
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 573,
+          "end_line": 576
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 829,
+          "end_line": 853
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3029.1,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-087",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 573,
+          "end_line": 576
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 558,
+          "end_line": 562
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 652,
+          "end_line": 657
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 463,
+          "end_line": 467
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 325,
+          "end_line": 331
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1248,
+          "end_line": 1252
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1320,
+          "end_line": 1329
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1052,
+          "end_line": 1055
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2544.12,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-093",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 419,
+          "end_line": 426
+        },
+        {
+          "file": "docs/tutorial/options/help.md",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "file": "typer/cli.py",
+          "start_line": 278,
+          "end_line": 313
+        },
+        {
+          "file": "docs/tutorial/options/required.md",
+          "start_line": 1,
+          "end_line": 74
+        },
+        {
+          "file": "typer/params.py",
+          "start_line": 574,
+          "end_line": 653
+        },
+        {
+          "file": "docs/tutorial/options/version.md",
+          "start_line": 93,
+          "end_line": 112
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 1596,
+          "end_line": 1623
+        },
+        {
+          "file": "typer/cli.py",
+          "start_line": 186,
+          "end_line": 243
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3692.35,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-094",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "docs/tutorial/testing.md",
+          "start_line": 44,
+          "end_line": 61
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 359,
+          "end_line": 363
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 1200,
+          "end_line": 1231
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 475,
+          "end_line": 490
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 736,
+          "end_line": 748
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 331,
+          "end_line": 390
+        },
+        {
+          "file": "docs/tutorial/exceptions.md",
+          "start_line": 195,
+          "end_line": 269
+        },
+        {
+          "file": "typer/_click/core.py",
+          "start_line": 448,
+          "end_line": 452
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3517.64,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-095",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 57,
+          "end_line": 61
+        },
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 184,
+          "end_line": 199
+        },
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 138,
+          "end_line": 146
+        },
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 213,
+          "end_line": 218
+        },
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 109,
+          "end_line": 118
+        },
+        {
+          "file": "typer/_completion_classes.py",
+          "start_line": 160,
+          "end_line": 169
+        },
+        {
+          "file": "typer/completion.py",
+          "start_line": 98,
+          "end_line": 104
+        },
+        {
+          "file": "typer/core.py",
+          "start_line": 994,
+          "end_line": 1012
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2130.53,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-101",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "README.md",
+          "start_line": 183,
+          "end_line": 218
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 193,
+          "end_line": 228
+        },
+        {
+          "file": "docs/tutorial/typer-command.md",
+          "start_line": 267,
+          "end_line": 310
+        },
+        {
+          "file": "docs/tutorial/subcommands/name-and-help.md",
+          "start_line": 1,
+          "end_line": 10
+        },
+        {
+          "file": "README.md",
+          "start_line": 324,
+          "end_line": 353
+        },
+        {
+          "file": "docs/tutorial/subcommands/add-typer.md",
+          "start_line": 156,
+          "end_line": 168
+        },
+        {
+          "file": "docs/tutorial/subcommands/index.md",
+          "start_line": 1,
+          "end_line": 41
+        },
+        {
+          "file": "docs/tutorial/subcommands/single-file.md",
+          "start_line": 11,
+          "end_line": 20
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3734.49,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-102",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "README.md",
+          "start_line": 299,
+          "end_line": 323
+        },
+        {
+          "file": "README.md",
+          "start_line": 219,
+          "end_line": 298
+        },
+        {
+          "file": "README.md",
+          "start_line": 75,
+          "end_line": 120
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 309,
+          "end_line": 333
+        },
+        {
+          "file": "README.md",
+          "start_line": 121,
+          "end_line": 176
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 229,
+          "end_line": 308
+        },
+        {
+          "file": "docs/tutorial/typer-command.md",
+          "start_line": 267,
+          "end_line": 310
+        },
+        {
+          "file": "README.md",
+          "start_line": 324,
+          "end_line": 353
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2949.01,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-103",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "README.md",
+          "start_line": 299,
+          "end_line": 323
+        },
+        {
+          "file": "README.md",
+          "start_line": 219,
+          "end_line": 298
+        },
+        {
+          "file": "README.md",
+          "start_line": 75,
+          "end_line": 120
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 309,
+          "end_line": 333
+        },
+        {
+          "file": "README.md",
+          "start_line": 121,
+          "end_line": 176
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 229,
+          "end_line": 308
+        },
+        {
+          "file": "docs/tutorial/typer-command.md",
+          "start_line": 267,
+          "end_line": 310
+        },
+        {
+          "file": "README.md",
+          "start_line": 324,
+          "end_line": 353
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3081.46,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-108",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 276,
+          "end_line": 279
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 270,
+          "end_line": 273
+        },
+        {
+          "file": "docs/tutorial/subcommands/index.md",
+          "start_line": 1,
+          "end_line": 41
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 1059,
+          "end_line": 1098
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 599,
+          "end_line": 602
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 708,
+          "end_line": 712
+        },
+        {
+          "file": "README.md",
+          "start_line": 1,
+          "end_line": 40
+        },
+        {
+          "file": "docs/alternatives.md",
+          "start_line": 97,
+          "end_line": 103
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2864.98,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "typer-109",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 276,
+          "end_line": 279
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 702,
+          "end_line": 705
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 713,
+          "end_line": 717
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 477,
+          "end_line": 480
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 623,
+          "end_line": 653
+        },
+        {
+          "file": "README.md",
+          "start_line": 354,
+          "end_line": 363
+        },
+        {
+          "file": "docs/release-notes.md",
+          "start_line": 1059,
+          "end_line": 1098
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 364,
+          "end_line": 373
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3466.07,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-122",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 84,
+          "end_line": 101
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 696,
+          "end_line": 703
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 624,
+          "end_line": 633
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 695,
+          "end_line": 695
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 61,
+          "end_line": 65
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 1,
+          "end_line": 56
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 169,
+          "end_line": 169
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 29,
+          "end_line": 42
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3660.54,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-123",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/after.py",
+          "start_line": 29,
+          "end_line": 46
+        },
+        {
+          "file": "tenacity/after.py",
+          "start_line": 25,
+          "end_line": 26
+        },
+        {
+          "file": "tenacity/after.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 808,
+          "end_line": 872
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 1,
+          "end_line": 92
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 169,
+          "end_line": 169
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 205,
+          "end_line": 205
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4053.39,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-124",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/before.py",
+          "start_line": 29,
+          "end_line": 42
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 25,
+          "end_line": 26
+        },
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 51,
+          "end_line": 57
+        },
+        {
+          "file": "tenacity/before_sleep.py",
+          "start_line": 1,
+          "end_line": 25
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 120,
+          "end_line": 127
+        },
+        {
+          "file": "tenacity/before_sleep.py",
+          "start_line": 30,
+          "end_line": 66
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 808,
+          "end_line": 872
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 1,
+          "end_line": 92
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2726.22,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-125",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/before_sleep.py",
+          "start_line": 26,
+          "end_line": 27
+        },
+        {
+          "file": "tenacity/before_sleep.py",
+          "start_line": 30,
+          "end_line": 66
+        },
+        {
+          "file": "tenacity/before_sleep.py",
+          "start_line": 1,
+          "end_line": 25
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 76,
+          "end_line": 110
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 1,
+          "end_line": 92
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 288,
+          "end_line": 321
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 808,
+          "end_line": 872
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 29,
+          "end_line": 42
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4599.03,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-133",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 641,
+          "end_line": 645
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 502,
+          "end_line": 521
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 188,
+          "end_line": 208
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 536,
+          "end_line": 562
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 202,
+          "end_line": 204
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 246,
+          "end_line": 247
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 230,
+          "end_line": 231
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 568,
+          "end_line": 570
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3199.71,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-134",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 647,
+          "end_line": 651
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 696,
+          "end_line": 703
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 203,
+          "end_line": 204
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 219,
+          "end_line": 220
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 536,
+          "end_line": 562
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 577,
+          "end_line": 587
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 138,
+          "end_line": 142
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 679,
+          "end_line": 692
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3062.16,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-135",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 653,
+          "end_line": 662
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 696,
+          "end_line": 703
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 199,
+          "end_line": 201
+        },
+        {
+          "file": "tenacity/wait.py",
+          "start_line": 164,
+          "end_line": 165
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 110,
+          "end_line": 116
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 125,
+          "end_line": 131
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 91,
+          "end_line": 92
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 173,
+          "end_line": 178
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3069.47,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-136",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 80,
+          "end_line": 81
+        },
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 58,
+          "end_line": 58
+        },
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 61,
+          "end_line": 77
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 1,
+          "end_line": 50
+        },
+        {
+          "file": "tenacity/after.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 1,
+          "end_line": 27
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 138,
+          "end_line": 142
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3058.29,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-147",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 76,
+          "end_line": 110
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 112,
+          "end_line": 141
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 1,
+          "end_line": 56
+        },
+        {
+          "file": "tenacity/asyncio/retry.py",
+          "start_line": 67,
+          "end_line": 70
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 240,
+          "end_line": 249
+        },
+        {
+          "file": "tenacity/asyncio/retry.py",
+          "start_line": 72,
+          "end_line": 82
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 715,
+          "end_line": 718
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 91,
+          "end_line": 92
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4020.05,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-148",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 110,
+          "end_line": 111
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 128,
+          "end_line": 129
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 59,
+          "end_line": 60
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 48,
+          "end_line": 49
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 159,
+          "end_line": 164
+        },
+        {
+          "file": "tenacity/wait.py",
+          "start_line": 82,
+          "end_line": 86
+        },
+        {
+          "file": "tenacity/wait.py",
+          "start_line": 64,
+          "end_line": 65
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 76,
+          "end_line": 110
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3015.02,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-149",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 76,
+          "end_line": 110
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 1,
+          "end_line": 56
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 112,
+          "end_line": 141
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 210,
+          "end_line": 239
+        },
+        {
+          "file": "tenacity/asyncio/retry.py",
+          "start_line": 57,
+          "end_line": 63
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 143,
+          "end_line": 145
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 719,
+          "end_line": 722
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 715,
+          "end_line": 718
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3966.15,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-154",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 1,
+          "end_line": 50
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 335,
+          "end_line": 335
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 331,
+          "end_line": 331
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 232,
+          "end_line": 232
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 245,
+          "end_line": 245
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 374,
+          "end_line": 374
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 348,
+          "end_line": 348
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 218,
+          "end_line": 218
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2500.54,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "tenacity-155",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 143,
+          "end_line": 144
+        },
+        {
+          "file": "tenacity/__init__.py",
+          "start_line": 246,
+          "end_line": 247
+        },
+        {
+          "file": "tenacity/before.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/after.py",
+          "start_line": 1,
+          "end_line": 24
+        },
+        {
+          "file": "tenacity/stop.py",
+          "start_line": 1,
+          "end_line": 27
+        },
+        {
+          "file": "tenacity/asyncio/__init__.py",
+          "start_line": 1,
+          "end_line": 56
+        },
+        {
+          "file": "tenacity/retry.py",
+          "start_line": 1,
+          "end_line": 26
+        },
+        {
+          "file": "tenacity/_utils.py",
+          "start_line": 1,
+          "end_line": 50
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3361.4,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-168",
+      "category": "locate",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 147,
+          "end_line": 157
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 746,
+          "end_line": 754
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1093,
+          "end_line": 1106
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 350,
+          "end_line": 364
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 683,
+          "end_line": 705
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 888,
+          "end_line": 896
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 316,
+          "end_line": 328
+        },
+        {
+          "file": "docs/configuration.md",
+          "start_line": 1,
+          "end_line": 53
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4644.45,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-169",
+      "category": "locate",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 79,
+          "end_line": 86
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 658,
+          "end_line": 667
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1093,
+          "end_line": 1106
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 147,
+          "end_line": 157
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 888,
+          "end_line": 896
+        },
+        {
+          "file": "docs/recipes.md",
+          "start_line": 85,
+          "end_line": 115
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1033,
+          "end_line": 1042
+        },
+        {
+          "file": "docs/bound-loggers.md",
+          "start_line": 152,
+          "end_line": 191
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4458.35,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-170",
+      "category": "locate",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 79,
+          "end_line": 86
+        },
+        {
+          "file": "src/structlog/stdlib.py",
+          "start_line": 609,
+          "end_line": 611
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 261,
+          "end_line": 274
+        },
+        {
+          "file": "docs/configuration.md",
+          "start_line": 1,
+          "end_line": 53
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 658,
+          "end_line": 667
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 262,
+          "end_line": 289
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 81,
+          "end_line": 96
+        },
+        {
+          "file": "docs/standard-library.md",
+          "start_line": 1,
+          "end_line": 14
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3229.6,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-171",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 262,
+          "end_line": 289
+        },
+        {
+          "file": "docs/configuration.md",
+          "start_line": 1,
+          "end_line": 53
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 135,
+          "end_line": 146
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 79,
+          "end_line": 86
+        },
+        {
+          "file": "src/structlog/stdlib.py",
+          "start_line": 609,
+          "end_line": 611
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 658,
+          "end_line": 667
+        },
+        {
+          "file": "docs/standard-library.md",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "file": "src/structlog/__init__.py",
+          "start_line": 1,
+          "end_line": 105
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3333.95,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-179",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.2,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 117,
+          "end_line": 125
+        },
+        {
+          "file": "src/structlog/typing.py",
+          "start_line": 313,
+          "end_line": 316
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 220,
+          "end_line": 226
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 347,
+          "end_line": 353
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 110,
+          "end_line": 116
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 117,
+          "end_line": 121
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 227,
+          "end_line": 231
+        },
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 126,
+          "end_line": 130
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2110.92,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-180",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 117,
+          "end_line": 125
+        },
+        {
+          "file": "src/structlog/typing.py",
+          "start_line": 313,
+          "end_line": 316
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 220,
+          "end_line": 226
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 347,
+          "end_line": 353
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 110,
+          "end_line": 116
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 117,
+          "end_line": 121
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 227,
+          "end_line": 231
+        },
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 126,
+          "end_line": 130
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2128.91,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-181",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.25,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 117,
+          "end_line": 125
+        },
+        {
+          "file": "src/structlog/typing.py",
+          "start_line": 313,
+          "end_line": 316
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 220,
+          "end_line": 226
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 347,
+          "end_line": 353
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 110,
+          "end_line": 116
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 117,
+          "end_line": 121
+        },
+        {
+          "file": "src/structlog/_output.py",
+          "start_line": 227,
+          "end_line": 231
+        },
+        {
+          "file": "src/structlog/testing.py",
+          "start_line": 126,
+          "end_line": 130
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2135.08,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-182",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 53,
+          "end_line": 66
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 103,
+          "end_line": 116
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 69,
+          "end_line": 79
+        },
+        {
+          "file": "docs/thread-local.md",
+          "start_line": 25,
+          "end_line": 46
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 119,
+          "end_line": 145
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 612,
+          "end_line": 631
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 160,
+          "end_line": 173
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 82,
+          "end_line": 100
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3903.66,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-188",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 160,
+          "end_line": 173
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 176,
+          "end_line": 194
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 119,
+          "end_line": 145
+        },
+        {
+          "file": "src/structlog/_base.py",
+          "start_line": 84,
+          "end_line": 95
+        },
+        {
+          "file": "src/structlog/stdlib.py",
+          "start_line": 188,
+          "end_line": 195
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 103,
+          "end_line": 116
+        },
+        {
+          "file": "src/structlog/_base.py",
+          "start_line": 97,
+          "end_line": 107
+        },
+        {
+          "file": "docs/contextvars.md",
+          "start_line": 86,
+          "end_line": 104
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2915.76,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-189",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 119,
+          "end_line": 145
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 176,
+          "end_line": 194
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 160,
+          "end_line": 173
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "file": "docs/contextvars.md",
+          "start_line": 3,
+          "end_line": 82
+        },
+        {
+          "file": "docs/contextvars.md",
+          "start_line": 86,
+          "end_line": 104
+        },
+        {
+          "file": "src/structlog/threadlocal.py",
+          "start_line": 302,
+          "end_line": 313
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 567,
+          "end_line": 572
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3747.55,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-190",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 382,
+          "end_line": 392
+        },
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 470,
+          "end_line": 508
+        },
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 509,
+          "end_line": 528
+        },
+        {
+          "file": "src/structlog/processors.py",
+          "start_line": 429,
+          "end_line": 469
+        },
+        {
+          "file": "docs/exceptions.md",
+          "start_line": 36,
+          "end_line": 61
+        },
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 1,
+          "end_line": 111
+        },
+        {
+          "file": "src/structlog/tracebacks.py",
+          "start_line": 186,
+          "end_line": 252
+        },
+        {
+          "file": "src/structlog/processors.py",
+          "start_line": 614,
+          "end_line": 637
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 4173.98,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-196",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 79,
+          "end_line": 86
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 98,
+          "end_line": 114
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 1,
+          "end_line": 65
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 117,
+          "end_line": 146
+        },
+        {
+          "file": "src/structlog/stdlib.py",
+          "start_line": 548,
+          "end_line": 561
+        },
+        {
+          "file": "src/structlog/__init__.py",
+          "start_line": 1,
+          "end_line": 105
+        },
+        {
+          "file": "src/structlog/_native.py",
+          "start_line": 272,
+          "end_line": 289
+        },
+        {
+          "file": "src/structlog/_config.py",
+          "start_line": 353,
+          "end_line": 395
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5645.72,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-197",
+      "category": "cross_file",
+      "recall_at_k": 0.5,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "typing_tests/api.py",
+          "start_line": 376,
+          "end_line": 379
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 119,
+          "end_line": 145
+        },
+        {
+          "file": "typing_tests/api.py",
+          "start_line": 344,
+          "end_line": 375
+        },
+        {
+          "file": "docs/contextvars.md",
+          "start_line": 3,
+          "end_line": 82
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 160,
+          "end_line": 173
+        },
+        {
+          "file": "typing_tests/api.py",
+          "start_line": 299,
+          "end_line": 309
+        },
+        {
+          "file": "src/structlog/contextvars.py",
+          "start_line": 1,
+          "end_line": 52
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 567,
+          "end_line": 572
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3876.38,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-198",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "show_off.py",
+          "start_line": 17,
+          "end_line": 39
+        },
+        {
+          "file": "show_off.py",
+          "start_line": 1,
+          "end_line": 12
+        },
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 756,
+          "end_line": 786
+        },
+        {
+          "file": "show_off.py",
+          "start_line": 13,
+          "end_line": 16
+        },
+        {
+          "file": "show_off.py",
+          "start_line": 47,
+          "end_line": 49
+        },
+        {
+          "file": "show_off.py",
+          "start_line": 40,
+          "end_line": 46
+        },
+        {
+          "file": "src/structlog/dev.py",
+          "start_line": 550,
+          "end_line": 629
+        },
+        {
+          "file": "docs/console-output.md",
+          "start_line": 1,
+          "end_line": 38
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3168.41,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-204",
+      "category": "how_to",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 706,
+          "end_line": 718
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 632,
+          "end_line": 644
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 521,
+          "end_line": 536
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 185,
+          "end_line": 194
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 866,
+          "end_line": 873
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 920,
+          "end_line": 929
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 588,
+          "end_line": 595
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1010,
+          "end_line": 1018
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3182.3,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-205",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 888,
+          "end_line": 896
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 64,
+          "end_line": 77
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 645,
+          "end_line": 649
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 387,
+          "end_line": 394
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 231,
+          "end_line": 251
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 793,
+          "end_line": 806
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1070,
+          "end_line": 1078
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 658,
+          "end_line": 667
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3627.32,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-206",
+      "category": "how_to",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 486,
+          "end_line": 497
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 438,
+          "end_line": 445
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 31,
+          "end_line": 37
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 848,
+          "end_line": 854
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 125,
+          "end_line": 146
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 632,
+          "end_line": 644
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 866,
+          "end_line": 873
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 888,
+          "end_line": 896
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3834.45,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-211",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 231,
+          "end_line": 251
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 411,
+          "end_line": 420
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 58,
+          "end_line": 63
+        },
+        {
+          "file": "docs/processors.md",
+          "start_line": 169,
+          "end_line": 175
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 897,
+          "end_line": 903
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 965,
+          "end_line": 966
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 395,
+          "end_line": 396
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 169,
+          "end_line": 170
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 5812.07,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "structlog-212",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 904,
+          "end_line": 919
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 58,
+          "end_line": 63
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 231,
+          "end_line": 251
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 411,
+          "end_line": 420
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 937,
+          "end_line": 938
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1107,
+          "end_line": 1108
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 1079,
+          "end_line": 1080
+        },
+        {
+          "file": "CHANGELOG.md",
+          "start_line": 314,
+          "end_line": 315
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3467.99,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-225",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.1429,
+      "retrieved_spans": [
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 16,
+          "end_line": 38
+        },
+        {
+          "file": "docs/extending-click.md",
+          "start_line": 73,
+          "end_line": 132
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 74,
+          "end_line": 75
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 87,
+          "end_line": 88
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 13,
+          "end_line": 13
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 16,
+          "end_line": 16
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 132,
+          "end_line": 143
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 24,
+          "end_line": 24
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2814.74,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-226",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "examples/colors/colors.py",
+          "start_line": 1,
+          "end_line": 23
+        },
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 16,
+          "end_line": 38
+        },
+        {
+          "file": "examples/colors/colors.py",
+          "start_line": 24,
+          "end_line": 39
+        },
+        {
+          "file": "docs/testing.md",
+          "start_line": 90,
+          "end_line": 154
+        },
+        {
+          "file": "examples/termui/termui.py",
+          "start_line": 14,
+          "end_line": 19
+        },
+        {
+          "file": "docs/documentation.md",
+          "start_line": 244,
+          "end_line": 271
+        },
+        {
+          "file": "examples/naval/naval.py",
+          "start_line": 4,
+          "end_line": 12
+        },
+        {
+          "file": "docs/utils.md",
+          "start_line": 50,
+          "end_line": 85
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3573.71,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-227",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.3333,
+      "retrieved_spans": [
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 25,
+          "end_line": 30
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 1,
+          "end_line": 9
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "file": "examples/complex/complex/commands/cmd_status.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "file": "examples/complex/complex/commands/cmd_init.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 31,
+          "end_line": 31
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 10,
+          "end_line": 10
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 21,
+          "end_line": 24
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2754.18,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-228",
+      "category": "locate",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.5,
+      "retrieved_spans": [
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 25,
+          "end_line": 30
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 21,
+          "end_line": 24
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 1,
+          "end_line": 9
+        },
+        {
+          "file": "examples/complex/complex/commands/cmd_init.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "file": "examples/complex/complex/commands/cmd_status.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 31,
+          "end_line": 31
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 10,
+          "end_line": 10
+        },
+        {
+          "file": "examples/complex/complex/cli.py",
+          "start_line": 15,
+          "end_line": 19
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2955.76,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-236",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 121,
+          "end_line": 128
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 10,
+          "end_line": 20
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 241,
+          "end_line": 247
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2874.25,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-237",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 121,
+          "end_line": 128
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 241,
+          "end_line": 247
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 10,
+          "end_line": 20
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2571.34,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-238",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 121,
+          "end_line": 128
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 241,
+          "end_line": 247
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 10,
+          "end_line": 20
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2157.92,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-239",
+      "category": "explain",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 10,
+          "end_line": 20
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 121,
+          "end_line": 128
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 241,
+          "end_line": 247
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2818.74,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-245",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 263,
+          "end_line": 288
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 220,
+          "end_line": 238
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 189,
+          "end_line": 206
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2784.86,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-246",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 263,
+          "end_line": 288
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 131,
+          "end_line": 143
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 250,
+          "end_line": 260
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 74,
+          "end_line": 98
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 209,
+          "end_line": 217
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 101,
+          "end_line": 118
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 189,
+          "end_line": 206
+        },
+        {
+          "file": "examples/imagepipe/imagepipe.py",
+          "start_line": 121,
+          "end_line": 128
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2868.3,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-247",
+      "category": "behavior",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/inout/inout.py",
+          "start_line": 4,
+          "end_line": 30
+        },
+        {
+          "file": "docs/testing.md",
+          "start_line": 24,
+          "end_line": 55
+        },
+        {
+          "file": "src/click/testing.py",
+          "start_line": 625,
+          "end_line": 702
+        },
+        {
+          "file": "examples/completion/completion.py",
+          "start_line": 7,
+          "end_line": 9
+        },
+        {
+          "file": "src/click/testing.py",
+          "start_line": 341,
+          "end_line": 388
+        },
+        {
+          "file": "docs/faqs.md",
+          "start_line": 24,
+          "end_line": 36
+        },
+        {
+          "file": "examples/complex/complex/commands/cmd_init.py",
+          "start_line": 6,
+          "end_line": 13
+        },
+        {
+          "file": "docs/handling-files.md",
+          "start_line": 13,
+          "end_line": 51
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3687.95,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-253",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/click/termui.py",
+          "start_line": 848,
+          "end_line": 920
+        },
+        {
+          "file": "src/click/termui.py",
+          "start_line": 814,
+          "end_line": 821
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start_line": 711,
+          "end_line": 739
+        },
+        {
+          "file": "src/click/termui.py",
+          "start_line": 824,
+          "end_line": 831
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start_line": 746,
+          "end_line": 747
+        },
+        {
+          "file": "src/click/termui.py",
+          "start_line": 834,
+          "end_line": 845
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start_line": 876,
+          "end_line": 970
+        },
+        {
+          "file": "src/click/_termui_impl.py",
+          "start_line": 749,
+          "end_line": 794
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3258.22,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-254",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "src/click/types.py",
+          "start_line": 955,
+          "end_line": 998
+        },
+        {
+          "file": "src/click/types.py",
+          "start_line": 179,
+          "end_line": 203
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 704,
+          "end_line": 709
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 834,
+          "end_line": 842
+        },
+        {
+          "file": "src/click/types.py",
+          "start_line": 1323,
+          "end_line": 1326
+        },
+        {
+          "file": "src/click/types.py",
+          "start_line": 159,
+          "end_line": 167
+        },
+        {
+          "file": "src/click/types.py",
+          "start_line": 285,
+          "end_line": 288
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 692,
+          "end_line": 702
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3853.26,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-255",
+      "category": "cross_file",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "retrieved_spans": [
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 42,
+          "end_line": 68
+        },
+        {
+          "file": "docs/extending-click.md",
+          "start_line": 73,
+          "end_line": 132
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 2382,
+          "end_line": 2386
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 32,
+          "end_line": 36
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 70,
+          "end_line": 73
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 767,
+          "end_line": 774
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 101,
+          "end_line": 104
+        },
+        {
+          "file": "examples/aliases/aliases.py",
+          "start_line": 76,
+          "end_line": 86
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3490.96,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-261",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.25,
+      "retrieved_spans": [
+        {
+          "file": "CHANGES.md",
+          "start_line": 704,
+          "end_line": 713
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 664,
+          "end_line": 670
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 714,
+          "end_line": 723
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 232,
+          "end_line": 245
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 805,
+          "end_line": 820
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 658,
+          "end_line": 663
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1547,
+          "end_line": 1561
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1562,
+          "end_line": 1595
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 2713.78,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-262",
+      "category": "how_to",
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 0.2,
+      "retrieved_spans": [
+        {
+          "file": "CHANGES.md",
+          "start_line": 805,
+          "end_line": 820
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 664,
+          "end_line": 670
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1562,
+          "end_line": 1595
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1,
+          "end_line": 75
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 246,
+          "end_line": 325
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 495,
+          "end_line": 574
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 232,
+          "end_line": 245
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 658,
+          "end_line": 663
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3447.58,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-263",
+      "category": "how_to",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "CHANGES.md",
+          "start_line": 805,
+          "end_line": 820
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 664,
+          "end_line": 670
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1562,
+          "end_line": 1595
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 1,
+          "end_line": 75
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 246,
+          "end_line": 325
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 495,
+          "end_line": 574
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 232,
+          "end_line": 245
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 658,
+          "end_line": 663
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3451.71,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-268",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 16,
+          "end_line": 38
+        },
+        {
+          "file": "docs/conf.py",
+          "start_line": 13,
+          "end_line": 74
+        },
+        {
+          "file": "README.md",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "file": "docs/standalone-apps-nuitka.md",
+          "start_line": 113,
+          "end_line": 149
+        },
+        {
+          "file": "docs/commands-and-groups.md",
+          "start_line": 268,
+          "end_line": 326
+        },
+        {
+          "file": "docs/complex.md",
+          "start_line": 3,
+          "end_line": 25
+        },
+        {
+          "file": "docs/conf.py",
+          "start_line": 1,
+          "end_line": 8
+        },
+        {
+          "file": "CHANGES.md",
+          "start_line": 203,
+          "end_line": 231
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3761.18,
+      "cost_usd": 0.0
+    },
+    {
+      "item_id": "click-269",
+      "category": "unanswerable",
+      "recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
+      "retrieved_spans": [
+        {
+          "file": "docs/quickstart.md",
+          "start_line": 16,
+          "end_line": 38
+        },
+        {
+          "file": "docs/commands.md",
+          "start_line": 137,
+          "end_line": 176
+        },
+        {
+          "file": "docs/advanced.md",
+          "start_line": 70,
+          "end_line": 115
+        },
+        {
+          "file": "docs/index.md",
+          "start_line": 141,
+          "end_line": 154
+        },
+        {
+          "file": "src/click/core.py",
+          "start_line": 3740,
+          "end_line": 3760
+        },
+        {
+          "file": "docs/contributing.md",
+          "start_line": 1,
+          "end_line": 9
+        },
+        {
+          "file": "docs/testing.md",
+          "start_line": 194,
+          "end_line": 222
+        },
+        {
+          "file": "README.md",
+          "start_line": 47,
+          "end_line": 55
+        }
+      ],
+      "correctness": null,
+      "citation_precision": null,
+      "abstained": null,
+      "exec_check_ok": null,
+      "cache_hit": false,
+      "cache_false_hit": false,
+      "latency_ms": 3255.68,
+      "cost_usd": 0.0
+    }
+  ]
+}

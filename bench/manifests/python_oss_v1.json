@@ -1,0 +1,52 @@
+{
+  "name": "python_oss_v1",
+  "cutoff_date": "2025-03-01",
+  "created_at": "2026-12-20T12:11:18.961883+00:00",
+  "repos": [
+    {
+      "repo": "encode/httpx",
+      "license": "BSD-3-Clause",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "commit_date": "2026-11-26T15:49:11Z",
+      "local_subdir": ".proveit/eval_repos/httpx",
+      "default_test_command": "pytest",
+      "notes": "Shallow depth-1 clone on disk; AST mutations & clean diffs generated on HEAD."
+    },
+    {
+      "repo": "fastapi/typer",
+      "license": "MIT",
+      "commit_sha": "301cc98fec57a3a35b22eab93ae15d52b976791b",
+      "commit_date": "2026-12-18T16:46:57+01:00",
+      "local_subdir": ".proveit/eval_repos/typer",
+      "default_test_command": "pytest",
+      "notes": "Shallow depth-1 clone on disk; AST mutations & clean diffs generated on HEAD."
+    },
+    {
+      "repo": "jd/tenacity",
+      "license": "Apache-2.0",
+      "commit_sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+      "commit_date": "2026-12-01T20:03:26Z",
+      "local_subdir": ".proveit/eval_repos/tenacity",
+      "default_test_command": "pytest",
+      "notes": "Shallow depth-1 clone on disk; AST mutations & clean diffs generated on HEAD."
+    },
+    {
+      "repo": "hynek/structlog",
+      "license": "MIT OR Apache-2.0",
+      "commit_sha": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
+      "commit_date": "2026-12-14T13:41:19+01:00",
+      "local_subdir": ".proveit/eval_repos/structlog",
+      "default_test_command": "pytest",
+      "notes": "Shallow depth-1 clone on disk; AST mutations & clean diffs generated on HEAD."
+    },
+    {
+      "repo": "pallets/click",
+      "license": "BSD-3-Clause",
+      "commit_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "commit_date": "2026-12-09T16:37:21-08:00",
+      "local_subdir": ".proveit/eval_repos/click",
+      "default_test_command": "pytest",
+      "notes": "Shallow depth-1 clone on disk; AST mutations & clean diffs generated on HEAD."
+    }
+  ]
+}

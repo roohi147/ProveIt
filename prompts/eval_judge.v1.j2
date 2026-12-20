@@ -1,0 +1,11 @@
+Grade the candidate answer against the reference answer for a codebase question using this rubric:
+- Score 2 (Correct): Factually accurate, answers the core question, and agrees with the reference answer without fabricating symbols or behavior. For unanswerable questions, abstaining ("couldn't find evidence") scores 2.
+- Score 1 (Partial): Captures part of the answer but misses key details or includes minor non-hallucinatory omissions.
+- Score 0 (Incorrect): Contradicts the reference answer, fabricates behavior/files, or guesses an answer when the question is unanswerable.
+
+Respond ONLY with JSON: {"score": 0 | 1 | 2, "reason": "<one sentence>"}
+
+Question: {{ question }}
+Category: {{ category }}
+Reference answer: {{ reference_answer }}
+Candidate answer: {{ candidate_answer }}

@@ -1,0 +1,54 @@
+name: "ProveIt"
+description: "An AI agent for your codebase that proves what it says (evidence-backed Ask and PR Review)."
+author: "roohi147"
+
+inputs:
+  github_token:
+    description: "GitHub token with contents:read, pull-requests:write, issues:write permissions."
+    required: true
+  provider:
+    description: "LLM preset name (gemini, ollama, openai, anthropic)."
+    required: false
+    default: "gemini"
+  local_only:
+    description: "Refuse any non-localhost LLM endpoints (Ollama only)."
+    required: false
+    default: "false"
+  run_proofs:
+    description: "Enable sandboxed differential proof generation."
+    required: false
+    default: "true"
+  run_static:
+    description: "Enable sandboxed ruff/mypy checks mapped to diff lines."
+    required: false
+    default: "true"
+  hash_embed:
+    description: "Use lightweight deterministic hash embeddings instead of downloading ONNX weights."
+    required: false
+    default: "false"
+
+outputs:
+  findings:
+    description: "Number of verified/eligible findings reported."
+  proven_count:
+    description: "Number of findings proven by differential/contract execution."
+  confirmed_count:
+    description: "Number of findings confirmed by deterministic static/call-graph checks."
+  cost:
+    description: "Estimated LLM API cost in USD."
+  mode:
+    description: "Executed action mode (review, ask, skipped, unauthorized, noop)."
+
+runs:
+  using: "docker"
+  image: "docker/Dockerfile"
+  args:
+    - "action"
+    - "--provider"
+    - "${{ inputs.provider }}"
+    - "--run-proofs=${{ inputs.run_proofs }}"
+    - "--run-static=${{ inputs.run_static }}"
+    - "--local-only=${{ inputs.local_only }}"
+    - "--hash-embed=${{ inputs.hash_embed }}"
+  env:
+    GITHUB_TOKEN: ${{ inputs.github_token }}

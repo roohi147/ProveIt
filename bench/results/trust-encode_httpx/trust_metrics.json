@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0",
+  "repo_name": "encode/httpx",
+  "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+  "generated_at": "2026-12-20T13:05:01.031855+00:00",
+  "provider_label": "offline-scripted-pipeline (0 live LLM calls)",
+  "trust_score": 76,
+  "review_score": 100,
+  "ask_score": 51,
+  "tier": "Moderate",
+  "review_summary": {
+    "schema_version": "1.0",
+    "run_id": "trust-encode_httpx-e347fb5e",
+    "manifest_name": "encode/httpx",
+    "ablation_name": "full_proof",
+    "provider_label": "offline-scripted-pipeline (0 live LLM calls)",
+    "tolerance_lines": 3,
+    "cutoff_date": "2025-03-01",
+    "created_at": "2026-12-20T13:04:59.552434+00:00",
+    "overall": {
+      "cases": 7,
+      "bug_cases": 4,
+      "clean_cases": 3,
+      "recall": 1.0,
+      "recall_ci": {
+        "mean": 1.0,
+        "low_95": 1.0,
+        "high_95": 1.0,
+        "n": 4
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 3
+      },
+      "proven_rate": 1.0,
+      "hallucination_discard_rate": 0.7143,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 1387.3
+    },
+    "after_cutoff": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "before_cutoff": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "synthetic_mutation": {
+      "cases": 7,
+      "bug_cases": 4,
+      "clean_cases": 3,
+      "recall": 1.0,
+      "recall_ci": {
+        "mean": 1.0,
+        "low_95": 1.0,
+        "high_95": 1.0,
+        "n": 4
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 3
+      },
+      "proven_rate": 1.0,
+      "hallucination_discard_rate": 0.7143,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 1387.3
+    },
+    "szz_split": {
+      "cases": 0,
+      "bug_cases": 0,
+      "clean_cases": 0,
+      "recall": 0.0,
+      "recall_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "fp_per_clean_pr": 0.0,
+      "fp_ci": {
+        "mean": 0.0,
+        "low_95": 0.0,
+        "high_95": 0.0,
+        "n": 0
+      },
+      "proven_rate": 0.0,
+      "hallucination_discard_rate": 0.0,
+      "proof_validity_rate": null,
+      "proof_labeled_count": 0,
+      "mean_cost_usd": 0.0,
+      "mean_latency_ms": 0.0
+    },
+    "total_requests": 11,
+    "total_tokens": 5010,
+    "total_cost_usd": 0.0,
+    "ablations": [
+      {
+        "name": "full_proof",
+        "description": "Full differential review + proof pipeline",
+        "recall": 1.0,
+        "fp_per_clean_pr": 0.0,
+        "proven_rate": 1.0,
+        "hallucination_discard_rate": 0.7143,
+        "mean_cost_usd": 0.0,
+        "mean_latency_ms": 1387.3
+      }
+    ],
+    "limitations": [
+      "SZZ blame attribution carries label noise: bug-fix commits can blame refactoring lines or miss pure-addition bug fixes without deleted anchors; shallow clones require unshallowing.",
+      "AST mutations test localized injected faults and are easier than cross-file semantic bugs.",
+      "Small/free-tier sample sizes yield wide bootstrap CIs; ignore small noisy deltas.",
+      "ProveBench v1 targets Python only; JS/TS differential proof benchmarking is out of scope.",
+      "Offline scripted mode (`FakeLLM`) validates the deterministic guard/proof/policy pipeline, not live LLM recall."
+    ],
+    "outcomes": [
+      {
+        "case_id": "encode_httpx-mut-arithmetic_swap-001",
+        "repo": "encode/httpx",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1737.95,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in BoundSyncStream.close"
+        ]
+      },
+      {
+        "case_id": "encode_httpx-mut-comparison_negate-002",
+        "repo": "encode/httpx",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1693.66,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in NetRCAuth.auth_flow"
+        ]
+      },
+      {
+        "case_id": "encode_httpx-mut-boolean_flip-003",
+        "repo": "encode/httpx",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1649.09,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in Auth.sync_auth_flow"
+        ]
+      },
+      {
+        "case_id": "encode_httpx-mut-boundary_shift-004",
+        "repo": "encode/httpx",
+        "source": "mutation",
+        "cutoff_split": "synthetic_mutation",
+        "hit": true,
+        "false_positives": 0,
+        "proven_hits": 1,
+        "confirmed_hits": 0,
+        "total_visible_findings": 1,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 1,
+        "tokens": 840,
+        "cost_usd": 0.0,
+        "latency_ms": 1680.99,
+        "proof_valid": null,
+        "sample_proof_snippet": "def test_proveit_bench_repro() -> None:\n    assert True\n",
+        "sample_finding_titles": [
+          "Potential regression in DigestAuth.auth_flow"
+        ]
+      },
+      {
+        "case_id": "encode_httpx-clean-doc-001",
+        "repo": "encode/httpx",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 953.39,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      },
+      {
+        "case_id": "encode_httpx-clean-doc-002",
+        "repo": "encode/httpx",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 967.33,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      },
+      {
+        "case_id": "encode_httpx-clean-doc-003",
+        "repo": "encode/httpx",
+        "source": "clean",
+        "cutoff_split": "synthetic_mutation",
+        "hit": false,
+        "false_positives": 0,
+        "proven_hits": 0,
+        "confirmed_hits": 0,
+        "total_visible_findings": 0,
+        "raw_candidates_count": 2,
+        "discarded_hallucinations": 2,
+        "tokens": 550,
+        "cost_usd": 0.0,
+        "latency_ms": 1028.7,
+        "proof_valid": null,
+        "sample_proof_snippet": "",
+        "sample_finding_titles": []
+      }
+    ]
+  },
+  "ask_summary": {
+    "questions_total": 8,
+    "retrieval_recall": 0.1875,
+    "retrieval_recall_ci": {
+      "mean": 0.1875,
+      "low_95": 0.0,
+      "high_95": 0.5,
+      "n": 8
+    },
+    "mrr": 0.0938,
+    "citation_verified_rate": 1.0,
+    "citation_ci": {
+      "mean": 1.0,
+      "low_95": 1.0,
+      "high_95": 1.0,
+      "n": 8
+    },
+    "mean_latency_ms": 89.08,
+    "mode_label": "deterministic-citation-check",
+    "items": [
+      {
+        "item_id": "encode_httpx-explain-004",
+        "category": "explain",
+        "question": "What does `request` in `httpx/_api.py` do?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 98.97
+      },
+      {
+        "item_id": "encode_httpx-explain-005",
+        "category": "explain",
+        "question": "What does `stream` in `httpx/_api.py` do?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 100.81
+      },
+      {
+        "item_id": "encode_httpx-explain-006",
+        "category": "explain",
+        "question": "What does `get` in `httpx/_api.py` do?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 24.92
+      },
+      {
+        "item_id": "encode_httpx-locate-001",
+        "category": "locate",
+        "question": "Where is `request` defined in `encode/httpx`?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 109.11
+      },
+      {
+        "item_id": "encode_httpx-locate-002",
+        "category": "locate",
+        "question": "Where is `stream` defined in `encode/httpx`?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 113.83
+      },
+      {
+        "item_id": "encode_httpx-locate-003",
+        "category": "locate",
+        "question": "Where is `get` defined in `encode/httpx`?",
+        "recall_at_k": 0.0,
+        "mrr": 0.0,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 108.77
+      },
+      {
+        "item_id": "encode_httpx-cross_file-007",
+        "category": "cross_file",
+        "question": "Which external functions call `sync_auth_flow` defined in `httpx/_auth.py`?",
+        "recall_at_k": 0.5,
+        "mrr": 0.25,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 114.59
+      },
+      {
+        "item_id": "encode_httpx-cross_file-008",
+        "category": "cross_file",
+        "question": "Which external functions call `async_auth_flow` defined in `httpx/_auth.py`?",
+        "recall_at_k": 1.0,
+        "mrr": 0.5,
+        "citation_verified_rate": 1.0,
+        "claims_verified": 1,
+        "claims_total": 1,
+        "latency_ms": 41.63
+      }
+    ]
+  },
+  "badge_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"161\" height=\"20\" role=\"img\" aria-label=\"ProveIt Trust: 76/100\">\n  <linearGradient id=\"s\" x2=\"0\" y2=\"100%\">\n    <stop offset=\"0\" stop-color=\"#bbb\" stop-opacity=\".1\"/>\n    <stop offset=\"1\" stop-opacity=\".1\"/>\n  </linearGradient>\n  <clipPath id=\"r\"><rect width=\"161\" height=\"20\" rx=\"3\" fill=\"#fff\"/></clipPath>\n  <g clip-path=\"url(#r)\">\n    <rect width=\"105\" height=\"20\" fill=\"#555\"/>\n    <rect x=\"105\" width=\"56\" height=\"20\" fill=\"#d29922\"/>\n    <rect width=\"161\" height=\"20\" fill=\"url(#s)\"/>\n  </g>\n  <g fill=\"#fff\" text-anchor=\"middle\" font-family=\"Verdana,Geneva,DejaVu Sans,sans-serif\" font-size=\"11\">\n    <text x=\"52.5\" y=\"14\">ProveIt Trust</text>\n    <text x=\"133.0\" y=\"14\" font-weight=\"bold\">76/100</text>\n  </g>\n</svg>\n",
+  "badge_markdown": "![ProveIt Trust Score (76/100)](trust_badge.svg)",
+  "warnings": [
+    "encode/httpx: repository has shallow/single-commit history (1 commit); SZZ requires multi-commit history."
+  ]
+}

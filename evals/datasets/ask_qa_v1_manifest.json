@@ -1,0 +1,48 @@
+{
+  "dataset": "ask_qa_v1_candidates",
+  "total_items": 274,
+  "dev_items": 185,
+  "test_items": 89,
+  "smoke_items": 29,
+  "categories": {
+    "locate": 55,
+    "explain": 55,
+    "how_to": 32,
+    "behavior": 37,
+    "cross_file": 40,
+    "unanswerable": 30,
+    "paraphrase": 25
+  },
+  "repos": {
+    "encode/httpx": {
+      "license": "BSD-3-Clause",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "files": 49,
+      "chunks": 1390
+    },
+    "fastapi/typer": {
+      "license": "MIT",
+      "commit_sha": "301cc98fec57a3a35b22eab93ae15d52b976791b",
+      "files": 116,
+      "chunks": 1932
+    },
+    "jd/tenacity": {
+      "license": "Apache-2.0",
+      "commit_sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+      "files": 13,
+      "chunks": 402
+    },
+    "hynek/structlog": {
+      "license": "MIT OR Apache-2.0",
+      "commit_sha": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
+      "files": 49,
+      "chunks": 1058
+    },
+    "pallets/click": {
+      "license": "BSD-3-Clause",
+      "commit_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "files": 70,
+      "chunks": 1656
+    }
+  }
+}

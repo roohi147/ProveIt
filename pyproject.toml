@@ -1,0 +1,139 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "proveit"
+version = "0.1.0"
+description = "An AI agent for your codebase that proves what it says."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Roohi", email = "roohi147@users.noreply.github.com" },
+]
+keywords = ["code-review", "codebase-qa", "ai-agent", "verification", "rag", "sandbox"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "pydantic>=2.7.0",
+  "httpx>=0.27.0",
+  "structlog>=24.1.0",
+  "typer>=0.12.0",
+  "rich>=13.7.0",
+  "pyyaml>=6.0.1",
+  "jinja2>=3.1.4",
+  "tenacity>=8.3.0",
+  "tree-sitter>=0.23.0",
+  "tree-sitter-python>=0.23.0",
+  "tree-sitter-javascript>=0.23.0",
+  "tree-sitter-typescript>=0.23.0",
+  "unidiff>=0.7.5",
+  "numpy>=1.26.0",
+  "openai>=1.50.0",
+  "anthropic>=0.40.0",
+  "fastembed>=0.4.0",
+  "sqlite-vec>=0.1.6",
+  "sqlalchemy>=2.0.30",
+  "alembic>=1.13.1",
+  "docker>=7.1.0",
+]
+
+[project.optional-dependencies]
+app = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pyjwt[crypto]>=2.9.0",
+  "prometheus-client>=0.20.0",
+  "psycopg[binary]>=3.2.0",
+  "pgvector>=0.3.0",
+]
+docs = [
+  "mkdocs-material>=9.5.0",
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  "pytest>=8.3.0",
+  "pytest-cov>=6.0.0",
+  "pytest-asyncio>=0.24.0",
+  "hypothesis>=6.115.0",
+  "respx>=0.21.1",
+  "freezegun>=1.5.1",
+  "pre-commit>=4.0.0",
+  "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+proveit = "proveit.cli.app:main"
+
+[project.urls]
+Homepage = "https://github.com/roohi147/proveit"
+Repository = "https://github.com/roohi147/proveit"
+Issues = "https://github.com/roohi147/proveit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/proveit"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "proveit/_prompts"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "UP",  # pyupgrade
+  "SIM", # flake8-simplify
+  "RUF", # ruff-specific rules
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+disallow_any_generics = true
+warn_return_any = true
+no_implicit_reexport = true
+packages = ["proveit"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra -q --strict-markers --cov=proveit --cov-report=term-missing"
+markers = [
+  "integration: tests requiring Docker or external services",
+  "e2e: end-to-end fixture workflow tests",
+  "live: opt-in tests calling real LLM endpoints (never run in default CI)",
+]
+
+[tool.coverage.run]
+source = ["src/proveit"]
+branch = true
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

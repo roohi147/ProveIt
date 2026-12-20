@@ -1,0 +1,29 @@
+**[{{ finding.evidence_level.value }}]** ({{ finding.severity.value }} · `{{ finding.category.value }}`) **{{ finding.title }}**
+
+{{ finding.summary }}
+{% if finding.confirmation_reasons %}
+- Confirmed by: {{ finding.confirmation_reasons | join(", ") }}
+{% endif %}
+{% if finding.blast_radius_callers > 0 %}
+- Blast radius: {{ finding.blast_radius_callers }} direct caller(s), {{ finding.blast_radius_tests }} related test file(s)
+{% endif %}
+{% if proof and proof.classification.is_proven %}
+- Classification: `{{ proof.classification.value }}` ({{ proof.flake_runs_passed }}/{{ proof.flake_runs_total }} runs)
+- Note: {{ proof.honest_note }}
+- Repro: `{{ proof.repro_command }}`
+
+<details>
+<summary>Minimal failing proof test (`{{ proof.test_filename }}`)</summary>
+
+```python
+{{ proof.test_code.strip() }}
+```
+
+</details>
+{% endif %}
+{% if finding.suggested_fix %}
+
+```suggestion
+{{ finding.suggested_fix }}
+```
+{% endif %}

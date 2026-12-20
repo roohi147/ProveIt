@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --dev --extra app --python ${{ matrix.python-version }}
+
+      - name: Lint & format check
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+
+      - name: Type check (mypy --strict)
+        run: uv run mypy --strict src
+
+      - name: Unit & security tests (no live LLM calls)
+        run: uv run pytest -m "not live and not integration"
+
+      - name: Eval regression smoke gate
+        run: uv run proveit eval --smoke
+
+  docker-integration:
+    name: Docker sandbox integration tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --dev --python 3.12
+
+      - name: Pre-pull python:3.12-slim sandbox base image
+        run: docker pull python:3.12-slim
+
+      - name: Run hardened Docker sandbox tests
+        env:
+          PROVEIT_REQUIRE_DOCKER: "1"
+        run: uv run pytest -m integration -v
+
+  security-audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --dev --python 3.12
+
+      - name: Run pip-audit on Python environment
+        run: uvx pip-audit
+
+      - name: Run npm audit on VS Code extension (when package-lock.json exists)
+        run: |
+          if [ -f vscode-extension/package-lock.json ]; then
+            cd vscode-extension && npm audit --audit-level=high
+          else
+            echo "vscode-extension/package-lock.json not yet created; skipping npm audit"
+          fi
+
+  vscode-extension:
+    name: VS Code Extension (TypeScript, ESLint, esbuild, tests)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install extension dependencies
+        working-directory: vscode-extension
+        run: npm install
+
+      - name: TypeScript typecheck & ESLint & esbuild & unit tests
+        working-directory: vscode-extension
+        run: |
+          npm run typecheck
+          npm run lint
+          npm run build
+          npm test

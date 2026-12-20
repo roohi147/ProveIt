@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ProveIt",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/roohi147/ProveIt",
+          "rules": [
+            {
+              "id": "proveit/bug",
+              "name": "bug",
+              "shortDescription": {
+                "text": "Functional defect or behavioral regression"
+              }
+            },
+            {
+              "id": "proveit/mypy:return-value",
+              "name": "bug",
+              "shortDescription": {
+                "text": "Functional defect or behavioral regression"
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "base_sha": "base1234567890abcdef",
+            "head_sha": "head9876543210fedcba",
+            "verdict": "ACTION_REQUIRED"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "proveit/bug",
+          "level": "error",
+          "message": {
+            "text": "[PROVEN] ZeroDivisionError when count == 0: Removed positive count check causes ZeroDivisionError when count == 0. (Repro: pytest -q test_proveit_fp_001_proven.py)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "calc.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "endLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "proveit/v1": "fp_001_proven"
+          },
+          "properties": {
+            "evidence_level": "PROVEN",
+            "severity": "high",
+            "category": "bug",
+            "confirmation_reasons": [
+              "call_graph:1 caller(s), 1 test(s)"
+            ],
+            "blast_radius_callers": 1,
+            "proof_classification": "PROVEN_REGRESSION",
+            "repro_command": "pytest -q test_proveit_fp_001_proven.py"
+          }
+        },
+        {
+          "ruleId": "proveit/mypy:return-value",
+          "level": "warning",
+          "message": {
+            "text": "[CONFIRMED] mypy return-value: Incompatible return type: Incompatible return value type (got str, expected float)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "calc.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 10
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "proveit/v1": "fp_002_static"
+          },
+          "properties": {
+            "evidence_level": "CONFIRMED",
+            "severity": "medium",
+            "category": "bug",
+            "confirmation_reasons": [
+              "mypy:return-value"
+            ],
+            "blast_radius_callers": 0
+          }
+        }
+      ]
+    }
+  ]
+}
