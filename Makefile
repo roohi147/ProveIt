@@ -7,7 +7,7 @@ help:
 	@echo "Targets: sync, lint, format, typecheck, test, test-unit, test-live, eval-smoke, eval-full, bench-small, clean"
 
 sync:
-	$(UV) sync --dev
+	$(UV) sync --dev --extra app --extra docs
 
 lint:
 	$(PY) ruff check src tests
