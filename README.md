@@ -1,6 +1,6 @@
 # ProveIt
 
-[![CI](https://github.com/roohi147/proveit/actions/workflows/ci.yml/badge.svg)](https://github.com/roohi147/proveit/actions/workflows/ci.yml)
+[![CI](https://github.com/roohi147/ProveIt/actions/workflows/ci.yml/badge.svg)](https://github.com/roohi147/ProveIt/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
 
@@ -18,16 +18,18 @@ Every claim in Ask answers and every finding in PR reviews carries an explicit e
 
 ## Quickstart (< 5 Minutes)
 
-### CLI (`uvx` or `pip`)
+### CLI (`uvx` or `pip`, PyPI package `proveit-ai`)
 
 ```bash
 export GEMINI_API_KEY="your-google-ai-studio-free-key"
 cd /path/to/any-git-repo
 
-uvx proveit index .
-uvx proveit ask "Where is authentication handled?" --verbose
-uvx proveit review --base main
+uvx --from proveit-ai proveit index .
+uvx --from proveit-ai proveit ask "Where is authentication handled?" --verbose
+uvx --from proveit-ai proveit review --base main
 ```
+
+Or install the `proveit` CLI persistently via `pip install proveit-ai` (or `uv tool install proveit-ai`).
 
 100% offline with local Ollama (fits in 8 GB RAM):
 

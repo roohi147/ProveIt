@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "proveit"
+name = "proveit-ai"
 version = "0.1.0"
 description = "An AI agent for your codebase that proves what it says."
 readme = "README.md"
@@ -78,9 +78,9 @@ dev = [
 proveit = "proveit.cli.app:main"
 
 [project.urls]
-Homepage = "https://github.com/roohi147/proveit"
-Repository = "https://github.com/roohi147/proveit"
-Issues = "https://github.com/roohi147/proveit/issues"
+Homepage = "https://github.com/roohi147/ProveIt"
+Repository = "https://github.com/roohi147/ProveIt"
+Issues = "https://github.com/roohi147/ProveIt/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/proveit"]

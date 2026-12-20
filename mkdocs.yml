@@ -1,7 +1,7 @@
 site_name: ProveIt
 site_description: An AI agent for your codebase that proves what it says.
-repo_url: https://github.com/roohi147/proveit
-repo_name: roohi147/proveit
+repo_url: https://github.com/roohi147/ProveIt
+repo_name: roohi147/ProveIt
 copyright: Apache-2.0 License
 
 theme:

@@ -4,11 +4,11 @@ Ask questions about your open repository with clickable verified citations and s
 
 ## Quickstart (< 5 Minutes)
 
-1. Install the `proveit` CLI in your workspace Python environment (or via `uv tool install proveit`):
+1. Install the `proveit` CLI in your workspace Python environment from package `proveit-ai` (or via `uv tool install proveit-ai`):
    ```bash
-   pip install proveit
+   pip install proveit-ai
    ```
-2. Install the **ProveIt** VS Code extension (`roohi147.proveit-vscode`).
+2. Install the **ProveIt** VS Code extension (`roohi147.proveit-ai-vscode`).
 3. Store your Gemini free-tier API key securely in VS Code `SecretStorage` (**never** in `settings.json`):
    - Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) -> **`ProveIt: Set Provider API Key (SecretStorage)`**.
 4. Open the **ProveIt** Activity Bar icon (`Ask ProveIt` sidebar chat) and ask a question—or run **`ProveIt: Review my changes`** to inspect uncommitted edits in the Problems panel.

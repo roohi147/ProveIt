@@ -3,7 +3,7 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 
 export async function run(): Promise<void> {
-  const ext = vscode.extensions.getExtension("roohi147.proveit-vscode");
+  const ext = vscode.extensions.getExtension("roohi147.proveit-ai-vscode");
   assert.ok(ext, "ProveIt VS Code extension should be discovered");
   const api = (await ext.activate()) as {
     reviewController: {

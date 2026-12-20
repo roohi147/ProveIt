@@ -1,5 +1,5 @@
 {
-  "name": "proveit-vscode",
+  "name": "proveit-ai-vscode",
   "displayName": "ProveIt — Verifiable Codebase Q&A & Review",
   "description": "Ask questions with verified citations & sandboxed execution checks, and review local changes with deterministic proof levels.",
   "version": "0.1.0",
@@ -7,7 +7,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/roohi147/proveit.git"
+    "url": "https://github.com/roohi147/ProveIt.git"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -103,7 +103,7 @@
         "proveit.executablePath": {
           "type": "string",
           "default": "proveit",
-          "description": "Path to the proveit CLI executable."
+          "description": "Path to the proveit CLI executable (installed via pip install proveit-ai)."
         },
         "proveit.hashEmbed": {
           "type": "boolean",

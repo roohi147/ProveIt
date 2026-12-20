@@ -1,5 +1,5 @@
-name: "ProveIt"
-description: "An AI agent for your codebase that proves what it says (evidence-backed Ask and PR Review)."
+name: "ProveIt AI"
+description: "An AI agent for your codebase that proves what it says (evidence-backed Ask and PR Review, proveit-ai)."
 author: "roohi147"
 
 inputs:

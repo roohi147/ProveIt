@@ -6,7 +6,7 @@ import { LocalServerHandshake } from "./types";
 
 export { parseHandshakeLine };
 
-const INSTALL_HELP_URL = "https://github.com/roohi147/proveit#quickstart";
+const INSTALL_HELP_URL = "https://github.com/roohi147/ProveIt#quickstart";
 
 /**
  * Manages auto-starting `proveit serve` on `127.0.0.1` for the open workspace.
@@ -80,7 +80,7 @@ export class LocalServerManager implements vscode.Disposable {
           if (err.code === "ENOENT") {
             void vscode.window
               .showErrorMessage(
-                "ProveIt CLI ('proveit') was not found on PATH. Install with `pip install proveit` or `uv tool install proveit`.",
+                "ProveIt CLI ('proveit') was not found on PATH. Install with `pip install proveit-ai` or `uv tool install proveit-ai`.",
                 "Setup Guide"
               )
               .then((choice) => {

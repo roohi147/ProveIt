@@ -8,7 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /opt/proveit
+LABEL org.opencontainers.image.source="https://github.com/roohi147/ProveIt"
+
+WORKDIR /opt/proveit-ai
 COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 COPY prompts ./prompts
