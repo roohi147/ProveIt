@@ -10,7 +10,6 @@ import httpx
 import httpx2
 import openai
 import pytest
-import respx
 
 from proveit.llm import (
     AnthropicProvider,
@@ -200,68 +199,74 @@ def test_openai_compatible_json_fallback_tool_calling() -> None:
     assert resp.tool_calls[0].arguments == {"path": "main.py"}
 
 
-def test_anthropic_provider_mocked_with_respx() -> None:
-    with respx.mock(assert_all_called=True) as mock:
-        mock.post("https://api.anthropic.com/v1/messages").mock(
-            return_value=httpx.Response(
-                200,
-                json={
-                    "id": "msg_1",
-                    "type": "message",
-                    "role": "assistant",
-                    "model": "claude-haiku-4-5",
-                    "stop_reason": "tool_use",
-                    "content": [
-                        {"type": "text", "text": "Checking file."},
-                        {
-                            "type": "tool_use",
-                            "id": "toolu_1",
-                            "name": "read_file",
-                            "input": {"path": "core.py"},
-                        },
-                    ],
-                    "usage": {"input_tokens": 100, "output_tokens": 50},
-                },
-            )
-        )
-        anth_client = anthropic.Anthropic(
-            api_key="test-ant",
-            http_client=httpx.Client(),
-            max_retries=0,
-        )
-        provider = AnthropicProvider(
-            api_key="test-ant",
-            pricing_table={
-                "claude-haiku-4-5": ModelPricing(
-                    input_per_1m_usd=1.0,
-                    output_per_1m_usd=2.0,
-                )
+def test_anthropic_provider_mocked_with_httpx2_transport() -> None:
+    seen_payloads: list[dict[str, Any]] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        assert request.url.path == "/v1/messages"
+        seen_payloads.append(json.loads(request.content.decode("utf-8")))
+        return httpx2.Response(
+            200,
+            json={
+                "id": "msg_1",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-haiku-4-5",
+                "stop_reason": "tool_use",
+                "content": [
+                    {"type": "text", "text": "Checking file."},
+                    {
+                        "type": "tool_use",
+                        "id": "toolu_1",
+                        "name": "read_file",
+                        "input": {"path": "core.py"},
+                    },
+                ],
+                "usage": {"input_tokens": 100, "output_tokens": 50},
             },
-            client=anth_client,
         )
-        resp = provider.complete(
-            LLMRequest(
-                model="claude-haiku-4-5",
-                messages=(
-                    ChatMessage(role=MessageRole.SYSTEM, content="Be concise."),
-                    ChatMessage(role=MessageRole.USER, content="Check core.py"),
-                    ChatMessage(
-                        role=MessageRole.ASSISTANT,
-                        content="Calling",
-                        tool_calls=(
-                            ToolCall(id="t0", name="read_file", arguments={"path": "a.py"}),
-                        ),
-                    ),
-                    ChatMessage(role=MessageRole.TOOL, tool_call_id="t0", content="ok"),
-                ),
-                tools=(_sample_tool(),),
+
+    anth_client = anthropic.Anthropic(
+        api_key="test-ant",
+        http_client=httpx2.Client(transport=httpx2.MockTransport(handler)),
+        max_retries=0,
+    )
+    provider = AnthropicProvider(
+        api_key="test-ant",
+        pricing_table={
+            "claude-haiku-4-5": ModelPricing(
+                input_per_1m_usd=1.0,
+                output_per_1m_usd=2.0,
             )
+        },
+        client=anth_client,
+    )
+    resp = provider.complete(
+        LLMRequest(
+            model="claude-haiku-4-5",
+            messages=(
+                ChatMessage(role=MessageRole.SYSTEM, content="Be concise."),
+                ChatMessage(role=MessageRole.USER, content="Check core.py"),
+                ChatMessage(
+                    role=MessageRole.ASSISTANT,
+                    content="Calling",
+                    tool_calls=(ToolCall(id="t0", name="read_file", arguments={"path": "a.py"}),),
+                ),
+                ChatMessage(role=MessageRole.TOOL, tool_call_id="t0", content="ok"),
+            ),
+            tools=(_sample_tool(),),
         )
-        assert resp.content == "Checking file."
-        assert len(resp.tool_calls) == 1
-        assert resp.tool_calls[0].id == "toolu_1"
-        assert resp.usage.total_tokens == 150
-        assert resp.cost_usd == pytest.approx(0.0002)
+    )
+    assert len(seen_payloads) == 1
+    assert seen_payloads[0]["system"] == "Be concise."
+    assert len(seen_payloads[0]["tools"]) == 1
+    assert resp.content == "Checking file."
+    assert len(resp.tool_calls) == 1
+    assert resp.tool_calls[0].id == "toolu_1"
+    assert resp.tool_calls[0].name == "read_file"
+    assert resp.tool_calls[0].arguments == {"path": "core.py"}
+    assert resp.usage.total_tokens == 150
+    assert resp.cost_usd == pytest.approx(0.0002)
 
 
 def test_429_retry_after_and_rate_limiter() -> None:

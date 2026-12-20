@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import time
 from collections import deque
@@ -351,8 +352,10 @@ class AnthropicProvider:
             "model": request.model,
             "messages": anth_messages,
             "max_tokens": request.max_output_tokens,
-            "temperature": request.temperature,
         }
+        # anthropic >=2.x removed `temperature` from Messages.create; pass only when supported.
+        if "temperature" in inspect.signature(self._client.messages.create).parameters:
+            kwargs["temperature"] = request.temperature
         if system_parts:
             kwargs["system"] = "\n\n".join(system_parts)
         if request.tools:
