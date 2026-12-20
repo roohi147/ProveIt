@@ -6,10 +6,12 @@ import json
 import os
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import structlog
 import typer
+import typer.core
+from typer._click.core import Context as _TyperClickContext
 
 from proveit import __version__
 from proveit.agent import TraceStore, format_trace_explain
@@ -33,6 +35,7 @@ from proveit.bench import (
     save_bench_run,
     save_trust_report,
 )
+from proveit.cli.errors import format_friendly_error
 from proveit.codegraph import build_code_graph_from_repo
 from proveit.core import (
     ProveItConfig,
@@ -91,8 +94,28 @@ structlog.configure(
     ]
 )
 
+
+class _FriendlyGroup(typer.core.TyperGroup):
+    """Typer group that shows concise actionable errors unless `--debug` is set."""
+
+    def invoke(self, ctx: _TyperClickContext) -> Any:
+        try:
+            return super().invoke(ctx)
+        except (typer.Exit, typer.Abort, SystemExit):
+            raise
+        except Exception as exc:
+            if type(exc).__module__.startswith(("typer.", "click.")):
+                raise
+            debug = bool(ctx.params.get("debug")) or os.environ.get("PROVEIT_DEBUG") == "1"
+            if debug:
+                raise
+            typer.echo(f"Error: {format_friendly_error(exc)}", err=True)
+            raise typer.Exit(code=1) from None
+
+
 app = typer.Typer(
     name="proveit",
+    cls=_FriendlyGroup,
     help="An AI agent for your codebase that proves what it says.",
     no_args_is_help=True,
 )
@@ -152,8 +175,14 @@ def root(
         is_eager=True,
         help="Show the ProveIt version and exit.",
     ),
+    debug: bool = typer.Option(
+        False,
+        "--debug",
+        help="Show full Python tracebacks on errors.",
+    ),
 ) -> None:
     """ProveIt: evidence-backed codebase Q&A and PR review."""
+    _ = debug
 
 
 @app.command()

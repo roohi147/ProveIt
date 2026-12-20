@@ -23,6 +23,7 @@ from proveit.sandbox.models import (
 )
 from proveit.sandbox.runner import (
     DockerSandboxRunner,
+    DockerUnavailableError,
     SandboxError,
     build_container_kwargs,
     detect_gvisor_runtime,
@@ -31,6 +32,7 @@ from proveit.sandbox.runner import (
 
 __all__ = [
     "DockerSandboxRunner",
+    "DockerUnavailableError",
     "EnvBuilder",
     "EnvSpec",
     "JUnitCaseStatus",

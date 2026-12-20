@@ -5,6 +5,7 @@ from __future__ import annotations
 from proveit.index.cache import CachedEmbedder, EmbeddingCache
 from proveit.index.embeddings import (
     Embedder,
+    EmbeddingLoadError,
     FastEmbedder,
     FastEmbedReranker,
     GeminiEmbedder,
@@ -21,6 +22,7 @@ __all__ = [
     "CachedEmbedder",
     "Embedder",
     "EmbeddingCache",
+    "EmbeddingLoadError",
     "FastEmbedReranker",
     "FastEmbedder",
     "GeminiEmbedder",

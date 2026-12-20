@@ -63,6 +63,10 @@ class Embedder(Protocol):
         ...
 
 
+class EmbeddingLoadError(RuntimeError):
+    """Raised when loading or downloading an embedding or reranker model fails."""
+
+
 class FastEmbedder:
     """Local ONNX embedder via `fastembed` (low RAM, zero API calls)."""
 
@@ -86,13 +90,18 @@ class FastEmbedder:
 
     def _get_model(self) -> TextEmbedding:
         if self._model is None:
-            from fastembed import TextEmbedding
+            try:
+                from fastembed import TextEmbedding
 
-            self._model = TextEmbedding(
-                model_name=self.model_name,
-                cache_dir=self.cache_dir,
-                threads=self.threads,
-            )
+                self._model = TextEmbedding(
+                    model_name=self.model_name,
+                    cache_dir=self.cache_dir,
+                    threads=self.threads,
+                )
+            except Exception as exc:
+                raise EmbeddingLoadError(
+                    f"Could not load embedding model {self.model_name!r}: {exc}"
+                ) from exc
         return self._model
 
     def embed_documents(self, texts: Sequence[str]) -> NDArray[np.float32]:
@@ -228,13 +237,18 @@ class FastEmbedReranker:
 
     def _get_model(self) -> TextCrossEncoder:
         if self._model is None:
-            from fastembed.rerank.cross_encoder import TextCrossEncoder
+            try:
+                from fastembed.rerank.cross_encoder import TextCrossEncoder
 
-            self._model = TextCrossEncoder(
-                model_name=self.model_name,
-                cache_dir=self.cache_dir,
-                threads=self.threads,
-            )
+                self._model = TextCrossEncoder(
+                    model_name=self.model_name,
+                    cache_dir=self.cache_dir,
+                    threads=self.threads,
+                )
+            except Exception as exc:
+                raise EmbeddingLoadError(
+                    f"Could not load reranker model {self.model_name!r}: {exc}"
+                ) from exc
         return self._model
 
     def score(self, query: str, documents: Sequence[str]) -> list[float]:

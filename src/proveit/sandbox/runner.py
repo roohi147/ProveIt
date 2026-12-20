@@ -25,6 +25,10 @@ class SandboxError(RuntimeError):
     """Raised when sandbox execution fails before running the target command."""
 
 
+class DockerUnavailableError(SandboxError):
+    """Raised when Docker is not installed or the Docker daemon cannot be reached."""
+
+
 class _ContainerLike(Protocol):
     def wait(self, *, timeout: float | None = None) -> dict[str, Any]: ...
 
@@ -220,9 +224,17 @@ class DockerSandboxRunner:
 
     def _get_client(self) -> DockerRunnerClient:
         if self._client is None:
-            docker_client_mod = importlib.import_module("docker.client")
-            from_env = docker_client_mod.from_env
-            self._client = cast("DockerRunnerClient", from_env())
+            try:
+                docker_client_mod = importlib.import_module("docker.client")
+                from_env = docker_client_mod.from_env
+                client = from_env()
+                if hasattr(client, "ping"):
+                    client.ping()
+                self._client = cast("DockerRunnerClient", client)
+            except Exception as exc:
+                raise DockerUnavailableError(
+                    f"Docker daemon unreachable or not installed: {exc}"
+                ) from exc
         return self._client
 
     def _resolve_runtime(self, client: DockerRunnerClient) -> str | None:
