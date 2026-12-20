@@ -146,3 +146,77 @@ def test_cli_index_command_on_temp_repo(tmp_path: Path) -> None:
     assert res.exit_code == 0
     assert "1 files" in res.stdout
     assert "chunks" in res.stdout
+
+
+def test_index_store_rebuilds_vec_table_on_dimension_switch_and_aborted_init(
+    tmp_path: Path,
+) -> None:
+    graph = build_code_graph(
+        {"pkg/calc.py": "def add_numbers(a: int, b: int) -> int:\n    return a + b\n"},
+        commit_sha="sha-dim",
+    )
+
+    # 1. Completed 384-dim index -> switching to 256-dim HashEmbedder rebuilds vec_chunks cleanly.
+    db_path = tmp_path / "switch.sqlite"
+    emb_384 = HashEmbedder(dimension=384, model_name="BAAI/bge-small-en-v1.5")
+    s1 = IndexStore(db_path, emb_384, use_sqlite_vec=True)
+    st1 = s1.index_code_graph(graph)
+    assert st1.reindexed_for_model_change is False
+    assert s1.search_vector("add numbers", "sha-dim", top_k=3)
+
+    emb_256 = HashEmbedder(dimension=256)
+    s2 = IndexStore(db_path, emb_256, use_sqlite_vec=True)
+    st2 = s2.index_code_graph(graph)
+    assert st2.reindexed_for_model_change is True
+    assert st2.embedded_new == len(graph.chunks)
+    assert s2.search_vector("add numbers", "sha-dim", top_k=3)
+
+    # 2. Interrupted 384-dim index (embed fails after _init_schema) -> --hash-embed works.
+    class _Failing384Embedder(HashEmbedder):
+        def embed_documents(self, texts: Sequence[str]) -> NDArray[np.float32]:
+            raise RuntimeError("offline HF model fetch failed")
+
+    aborted_db = tmp_path / "aborted.sqlite"
+    with pytest.raises(RuntimeError, match="offline"):
+        IndexStore(
+            aborted_db,
+            _Failing384Embedder(dimension=384, model_name="BAAI/bge-small-en-v1.5"),
+            use_sqlite_vec=True,
+        ).index_code_graph(graph)
+
+    recovered = IndexStore(aborted_db, HashEmbedder(dimension=256), use_sqlite_vec=True)
+    st_rec = recovered.index_code_graph(graph)
+    assert st_rec.reindexed_for_model_change is True
+    assert st_rec.embedded_new == len(graph.chunks)
+    assert recovered.search_vector("add numbers", "sha-dim", top_k=3)
+
+
+def test_cli_index_reports_model_rebuild_when_switching_to_hash_embed(tmp_path: Path) -> None:
+    import subprocess
+
+    repo_dir = tmp_path / "repo_cli"
+    repo_dir.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.name", "T"], cwd=repo_dir, check=True, capture_output=True
+    )
+    subprocess.run(
+        ["git", "config", "user.email", "t@e.com"], cwd=repo_dir, check=True, capture_output=True
+    )
+    (repo_dir / "mod.py").write_text("def calc() -> int:\n    return 2\n", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo_dir, check=True, capture_output=True)
+
+    # Seed DB with 384-dim model first, then invoke CLI `--hash-embed` (256-dim).
+    from proveit.codegraph import build_code_graph_from_repo
+    from proveit.git import GitRepo
+
+    git_repo = GitRepo(repo_dir)
+    sha = git_repo.resolve_ref("HEAD")
+    db_path = repo_dir / ".proveit" / "index" / "index.sqlite"
+    emb_384 = HashEmbedder(dimension=384, model_name="BAAI/bge-small-en-v1.5")
+    IndexStore(db_path, emb_384).index_code_graph(build_code_graph_from_repo(git_repo, sha))
+
+    res = CliRunner().invoke(app, ["index", str(repo_dir), "--hash-embed"])
+    assert res.exit_code == 0
+    assert "Embedding model changed; rebuilt vector index" in res.stdout

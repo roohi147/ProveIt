@@ -188,6 +188,11 @@ def index(
     embedder: Embedder = HashEmbedder() if fast_hash_embed else FastEmbedder()
     store = IndexStore(target_db, embedder)
     stats = store.index_code_graph(graph)
+    if stats.reindexed_for_model_change:
+        typer.echo(
+            f"Embedding model changed; rebuilt vector index for "
+            f"{stats.embedding_model} ({embedder.dimension} dims)."
+        )
     typer.echo(
         f"Indexed {stats.commit_sha[:12]}: {stats.files} files, {stats.chunks} chunks, "
         f"languages={stats.languages}, embedded_new={stats.embedded_new}, "

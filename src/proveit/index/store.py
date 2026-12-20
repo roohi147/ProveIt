@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sqlite3
 import time
 from collections import Counter
@@ -11,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import sqlite_vec  # type: ignore[import-untyped]  # sqlite-vec 0.1.9 ships no py.typed marker
+import structlog
 from pydantic import BaseModel, ConfigDict
 
 from proveit.codegraph.graph import CodeGraph
@@ -19,6 +21,7 @@ from proveit.index.embeddings import Embedder, format_chunk_for_embedding
 from proveit.index.tokenizer import to_fts_document, to_fts_query
 
 SCHEMA_VERSION = "1"
+logger = structlog.get_logger(__name__)
 
 
 class IndexStats(BaseModel):
@@ -63,6 +66,7 @@ class IndexStore:
         self.use_sqlite_vec = use_sqlite_vec
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._vec_available = False
+        self._pending_model_reindex = False
         self._init_schema()
 
     def _connect(self) -> sqlite3.Connection:
@@ -127,6 +131,19 @@ class IndexStore:
                 """
             )
             self._ensure_vec_table(conn, self.embedder.dimension)
+            if self._check_or_update_model_meta(conn):
+                self._pending_model_reindex = True
+
+    def _get_vec_table_dimension(self, conn: sqlite3.Connection) -> int | None:
+        if not self._vec_available:
+            return None
+        row = conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'vec_chunks'"
+        ).fetchone()
+        if row is None or not row["sql"]:
+            return None
+        match = re.search(r"float\[(\d+)\]", str(row["sql"]))
+        return int(match.group(1)) if match else None
 
     def _ensure_vec_table(self, conn: sqlite3.Connection, dimension: int) -> None:
         if not self._vec_available:
@@ -141,20 +158,31 @@ class IndexStore:
         return {str(r["key"]): str(r["value"]) for r in rows}
 
     def _check_or_update_model_meta(self, conn: sqlite3.Connection) -> bool:
-        """Reset cached embeddings/index if embedding model or version changed."""
+        """Reset cached embeddings/index if embedding model, version, or dimension changed."""
         meta = self._get_meta(conn)
         prev_model = meta.get("embedding_model")
         prev_ver = meta.get("embedding_version")
         prev_dim = meta.get("embedding_dim")
         cur_dim = str(self.embedder.dimension)
+        vec_dim = self._get_vec_table_dimension(conn)
 
-        changed = False
-        if prev_model is not None and (
+        meta_mismatch = prev_model is not None and (
             prev_model != self.embedder.model_name
             or prev_ver != self.embedder.model_version
             or prev_dim != cur_dim
-        ):
+        )
+        vec_dim_mismatch = vec_dim is not None and vec_dim != self.embedder.dimension
+
+        changed = False
+        if meta_mismatch or vec_dim_mismatch:
             changed = True
+            logger.info(
+                "index.embedding_model_changed",
+                previous_model=prev_model,
+                previous_dim=vec_dim or prev_dim,
+                new_model=self.embedder.model_name,
+                new_dim=self.embedder.dimension,
+            )
             conn.execute("DELETE FROM commit_chunks")
             conn.execute("DELETE FROM commits")
             conn.execute("DELETE FROM chunks")
@@ -183,7 +211,8 @@ class IndexStore:
             unique_by_hash.setdefault(chunk.content_hash, chunk)
 
         with closing(self._connect()) as conn, conn:
-            reindexed = self._check_or_update_model_meta(conn)
+            reindexed = self._pending_model_reindex or self._check_or_update_model_meta(conn)
+            self._pending_model_reindex = False
 
             existing_hashes: set[str] = set()
             if unique_by_hash:
