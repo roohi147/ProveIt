@@ -30,7 +30,12 @@ def test_interview_prep_has_at_least_60_questions() -> None:
 
 def test_evaluation_doc_cites_existing_run_artifacts() -> None:
     content = Path("docs/evaluation.md").read_text(encoding="utf-8")
+    blob_prefix = "https://github.com/roohi147/ProveIt/blob/main/"
     for raw_target in re.findall(r"\]\(([^)#]+)", content):
+        if raw_target.startswith(blob_prefix):
+            rel_path = raw_target.removeprefix(blob_prefix)
+            assert Path(rel_path).exists(), f"Broken GitHub artifact link: {raw_target}"
+            continue
         if raw_target.startswith(("http://", "https://")):
             continue
         resolved = (Path("docs") / raw_target).resolve()
