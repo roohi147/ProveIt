@@ -12,6 +12,7 @@ from typing import cast
 import numpy as np
 from numpy.typing import NDArray
 
+from proveit.git.repo import ensure_proveit_gitignore
 from proveit.index.embeddings import Embedder
 
 
@@ -24,6 +25,7 @@ class EmbeddingCache:
 
     def __init__(self, db_path: Path) -> None:
         self.db_path = db_path
+        ensure_proveit_gitignore(self.db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_schema()
 

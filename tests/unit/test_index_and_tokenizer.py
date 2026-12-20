@@ -220,3 +220,55 @@ def test_cli_index_reports_model_rebuild_when_switching_to_hash_embed(tmp_path: 
     res = CliRunner().invoke(app, ["index", str(repo_dir), "--hash-embed"])
     assert res.exit_code == 0
     assert "Embedding model changed; rebuilt vector index" in res.stdout
+
+
+def test_proveit_index_writes_gitignore_keeping_learned_and_config_tracked(
+    tmp_path: Path,
+) -> None:
+    import subprocess
+
+    from proveit.agent import TraceStore
+
+    repo_dir = tmp_path / "user_repo"
+    repo_dir.mkdir()
+    subprocess.run(["git", "init", "-b", "main"], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.name", "T"], cwd=repo_dir, check=True, capture_output=True
+    )
+    subprocess.run(
+        ["git", "config", "user.email", "t@e.com"], cwd=repo_dir, check=True, capture_output=True
+    )
+    (repo_dir / "main.py").write_text("def run() -> int:\n    return 7\n", encoding="utf-8")
+    subprocess.run(["git", "add", "."], cwd=repo_dir, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "init"], cwd=repo_dir, check=True, capture_output=True)
+
+    res = CliRunner().invoke(app, ["index", str(repo_dir), "--hash-embed"])
+    assert res.exit_code == 0
+
+    # Also simulate cache, traces, learned.yml, and config files in the user's repo.
+    cache_dir = repo_dir / ".proveit" / "cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    (cache_dir / "embeddings.sqlite").write_bytes(b"sqlite")
+    TraceStore(repo_dir / ".proveit" / "traces")
+    (repo_dir / ".proveit" / "traces" / "run-1.json").write_text("{}", encoding="utf-8")
+    learned = repo_dir / ".proveit" / "learned.yml"
+    learned.write_text("version: '1'\nrules: []\n", encoding="utf-8")
+    (repo_dir / ".proveit" / "config.yml").write_text("provider: gemini\n", encoding="utf-8")
+
+    gitignore = repo_dir / ".proveit" / ".gitignore"
+    assert gitignore.exists()
+
+    st = subprocess.run(
+        ["git", "status", "--porcelain", "-uall"],
+        cwd=repo_dir,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    lines = st.stdout.splitlines()
+    assert any(".proveit/.gitignore" in line for line in lines)
+    assert any(".proveit/learned.yml" in line for line in lines)
+    assert any(".proveit/config.yml" in line for line in lines)
+    assert not any(".proveit/index/" in line or "index.sqlite" in line for line in lines)
+    assert not any(".proveit/cache/" in line or "embeddings.sqlite" in line for line in lines)
+    assert not any(".proveit/traces/" in line or "run-1.json" in line for line in lines)

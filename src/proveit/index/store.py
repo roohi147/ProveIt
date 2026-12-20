@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict
 
 from proveit.codegraph.graph import CodeGraph
 from proveit.codegraph.models import ChunkKind, CodeChunk, Language, SymbolKind
+from proveit.git.repo import ensure_proveit_gitignore
 from proveit.index.embeddings import Embedder, format_chunk_for_embedding
 from proveit.index.tokenizer import to_fts_document, to_fts_query
 
@@ -64,6 +65,7 @@ class IndexStore:
         self.db_path = db_path
         self.embedder = embedder
         self.use_sqlite_vec = use_sqlite_vec
+        ensure_proveit_gitignore(self.db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._vec_available = False
         self._pending_model_reindex = False

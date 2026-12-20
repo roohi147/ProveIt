@@ -17,6 +17,41 @@ from proveit.git.models import BlameLine, ChangeKind, CommitInfo, DiffSummary
 
 _SHA_LINE_RE = re.compile(r"^([0-9a-f]{40})\s+(\d+)\s+(\d+)(?:\s+(\d+))?$")
 
+_PROVEIT_GITIGNORE_CONTENT = """# ProveIt runtime state (auto-generated)
+index/
+cache/
+traces/
+eval_repos/
+*.sqlite
+*.sqlite3
+*.db
+
+# Keep committed configuration and learned rules tracked
+!.gitignore
+!learned.yml
+!config.yml
+!.proveit.yml
+"""
+
+
+def ensure_proveit_gitignore(path: Path) -> Path | None:
+    """Create `<repo>/.proveit/.gitignore` if missing whenever runtime state uses `.proveit/`."""
+    proveit_dir: Path | None = None
+    if path.name == ".proveit":
+        proveit_dir = path
+    else:
+        for parent in path.parents:
+            if parent.name == ".proveit":
+                proveit_dir = parent
+                break
+    if proveit_dir is None:
+        return None
+    proveit_dir.mkdir(parents=True, exist_ok=True)
+    gitignore_path = proveit_dir / ".gitignore"
+    if not gitignore_path.exists():
+        gitignore_path.write_text(_PROVEIT_GITIGNORE_CONTENT, encoding="utf-8")
+    return gitignore_path
+
 
 class GitError(RuntimeError):
     """Raised when a git command fails or receives unsafe inputs."""

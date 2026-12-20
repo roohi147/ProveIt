@@ -25,6 +25,7 @@ from proveit.core.config import (
 from proveit.core.models import EvidenceLevel
 from proveit.core.policy import PolicyDecision, ReviewVerdict, apply_review_policy
 from proveit.core.review_orchestrator import ReviewOrchestrator, ReviewSandbox
+from proveit.git.repo import ensure_proveit_gitignore
 
 __all__ = [
     "AgentSettings",
@@ -49,6 +50,7 @@ __all__ = [
     "UnverifiedPolicy",
     "apply_review_policy",
     "config_json_schema",
+    "ensure_proveit_gitignore",
     "load_config_file",
     "validate_config_yaml",
 ]

@@ -16,7 +16,13 @@ from proveit.git.models import (
     FileFilterReason,
     FilteredFile,
 )
-from proveit.git.repo import GitError, GitRepo, sanitize_rel_path, validate_git_ref
+from proveit.git.repo import (
+    GitError,
+    GitRepo,
+    ensure_proveit_gitignore,
+    sanitize_rel_path,
+    validate_git_ref,
+)
 
 __all__ = [
     "BlameLine",
@@ -33,6 +39,7 @@ __all__ = [
     "GitError",
     "GitRepo",
     "apply_file_diff",
+    "ensure_proveit_gitignore",
     "filter_file_diffs",
     "parse_unified_diff",
     "sanitize_rel_path",

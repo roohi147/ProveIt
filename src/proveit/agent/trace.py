@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from proveit.agent.models import AgentRunTrace
+from proveit.git.repo import ensure_proveit_gitignore
 from proveit.security.redaction import redact_text
 
 
@@ -13,6 +14,7 @@ class TraceStore:
 
     def __init__(self, traces_dir: Path) -> None:
         self.traces_dir = traces_dir
+        ensure_proveit_gitignore(self.traces_dir)
         self.traces_dir.mkdir(parents=True, exist_ok=True)
 
     def save(self, trace: AgentRunTrace) -> Path:
