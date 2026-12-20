@@ -240,3 +240,41 @@ def test_runner_timeout_oom_junit_and_snippet_mocked(tmp_path: Path) -> None:
         runner2.run_command(tmp_path / "missing", ["python", "-V"])
     with pytest.raises(SandboxError, match="Unsafe extra file"):
         runner2.run_command(tmp_path, ["python", "-V"], extra_files={"../evil.py": "x=1"})
+
+
+def test_write_extra_files_and_non_world_readable_repo_staging(tmp_path: Path) -> None:
+    import os
+
+    from proveit.sandbox.runner import _prepare_readable_repo_mount, _write_extra_files
+
+    extra_dir = _write_extra_files({"sub/helper.py": "VALUE = 42\n"})
+    try:
+        helper = extra_dir / "sub" / "helper.py"
+        assert helper.read_text(encoding="utf-8") == "VALUE = 42\n"
+        if os.name != "nt":
+            assert (os.stat(extra_dir).st_mode & 0o777) == 0o755
+            assert (os.stat(extra_dir / "sub").st_mode & 0o777) == 0o755
+            assert (os.stat(helper).st_mode & 0o777) == 0o644
+    finally:
+        import shutil
+
+        shutil.rmtree(extra_dir, ignore_errors=True)
+
+    # Non-world-readable repo stages a readable :ro copy without mutating host permissions.
+    repo = tmp_path / "locked_repo"
+    repo.mkdir()
+    secret = repo / "app.py"
+    secret.write_text("x = 1\n", encoding="utf-8")
+    if os.name != "nt":
+        os.chmod(repo, 0o700)
+        os.chmod(secret, 0o600)
+        mount_dir, staging = _prepare_readable_repo_mount(repo)
+        assert staging is not None
+        try:
+            assert mount_dir != repo
+            assert (os.stat(mount_dir).st_mode & 0o777) == 0o755
+            assert (os.stat(mount_dir / "app.py").st_mode & 0o777) == 0o644
+            assert (os.stat(repo).st_mode & 0o777) == 0o700
+            assert (os.stat(secret).st_mode & 0o777) == 0o600
+        finally:
+            shutil.rmtree(staging, ignore_errors=True)

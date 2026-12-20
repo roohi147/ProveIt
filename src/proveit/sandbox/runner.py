@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import importlib
 import json
+import os
 import shutil
+import stat
 import tempfile
 import time
 from collections.abc import Mapping, Sequence
@@ -110,6 +112,69 @@ def build_container_kwargs(
     return kwargs
 
 
+def _make_tree_readable(root: Path) -> None:
+    """Ensure mounted directories (`0755`) and files (`0644`/`0755`) are readable by uid 65534."""
+    if os.name == "nt":
+        return
+    os.chmod(root, 0o755)
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        dp = Path(dirpath)
+        os.chmod(dp, 0o755)
+        for dname in dirnames:
+            sub = dp / dname
+            if not sub.is_symlink():
+                os.chmod(sub, 0o755)
+        for fname in filenames:
+            fpath = dp / fname
+            if not fpath.is_symlink():
+                cur = fpath.stat().st_mode
+                os.chmod(fpath, 0o755 if (cur & stat.S_IXUSR) else 0o644)
+
+
+def _is_tree_world_readable(repo_dir: Path) -> bool:
+    """Return True on POSIX when uid 65534 (`nobody`) can traverse dirs and read files."""
+    if os.name == "nt":
+        return True
+    try:
+        root_mode = os.stat(repo_dir).st_mode
+        if (root_mode & 0o005) != 0o005:
+            return False
+        for dirpath, dirnames, filenames in os.walk(repo_dir, followlinks=False):
+            if ".git" in dirnames:
+                dirnames.remove(".git")
+            dp = Path(dirpath)
+            if (os.stat(dp).st_mode & 0o005) != 0o005:
+                return False
+            for dname in dirnames:
+                sub = dp / dname
+                if not sub.is_symlink() and (os.stat(sub).st_mode & 0o005) != 0o005:
+                    return False
+            for fname in filenames:
+                fpath = dp / fname
+                if not fpath.is_symlink() and (os.stat(fpath).st_mode & 0o004) != 0o004:
+                    return False
+    except OSError:
+        return False
+    return True
+
+
+def _prepare_readable_repo_mount(repo_dir: Path) -> tuple[Path, Path | None]:
+    """Return a container-readable `(mount_path, staging_root)` without mutating `repo_dir`."""
+    if _is_tree_world_readable(repo_dir):
+        return repo_dir, None
+    staging_root = Path(tempfile.mkdtemp(prefix="proveit-repo-"))
+    staged_repo = staging_root / "repo"
+    shutil.copytree(
+        repo_dir,
+        staged_repo,
+        symlinks=False,
+        ignore=shutil.ignore_patterns(".git"),
+    )
+    os.chmod(staging_root, 0o755)
+    _make_tree_readable(staged_repo)
+    return staged_repo, staging_root
+
+
 def _write_extra_files(extra_files: Mapping[str, str]) -> Path:
     tmp_dir = Path(tempfile.mkdtemp(prefix="proveit-sbx-"))
     for rel_path, content in extra_files.items():
@@ -120,6 +185,7 @@ def _write_extra_files(extra_files: Mapping[str, str]) -> Path:
         target = tmp_dir / clean
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
+    _make_tree_readable(tmp_dir)
     return tmp_dir
 
 
@@ -189,6 +255,7 @@ class DockerSandboxRunner:
         max_out = self.config.limits.max_output_bytes
 
         extra_dir = _write_extra_files(extra_files) if extra_files else None
+        mount_repo_dir, staging_root = _prepare_readable_repo_mount(repo_dir)
         container: _ContainerLike | None = None
         t0 = time.perf_counter()
         timed_out = False
@@ -196,10 +263,11 @@ class DockerSandboxRunner:
         oom_killed = False
         raw_stdout = b""
         raw_stderr = b""
+        kwargs: dict[str, Any] = {}
 
         try:
             kwargs = build_container_kwargs(
-                repo_dir=repo_dir,
+                repo_dir=mount_repo_dir,
                 config=self.config,
                 extra_dir=extra_dir,
                 runtime=runtime,
@@ -249,6 +317,8 @@ class DockerSandboxRunner:
                     container.remove(force=True)
             if extra_dir is not None:
                 shutil.rmtree(extra_dir, ignore_errors=True)
+            if staging_root is not None:
+                shutil.rmtree(staging_root, ignore_errors=True)
 
         duration = round(time.perf_counter() - t0, 4)
         stdout_text = raw_stdout.decode("utf-8", errors="replace")
