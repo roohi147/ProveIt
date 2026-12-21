@@ -248,3 +248,14 @@ def test_structured_output_repair_and_drop() -> None:
     assert res3.parsed is None
     assert res3.attempts == 2
     assert res3.error is not None
+
+
+def test_from_preset_reads_api_key_from_dotenv(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text('GEMINI_API_KEY="gem-from-dotenv"\n', encoding="utf-8")
+
+    client = LLMClient.from_preset("gemini")
+    assert client.strong_model == "gemini-3.8-flash"

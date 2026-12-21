@@ -33,6 +33,27 @@ def _is_localhost_url(url: str | None) -> bool:
     return parsed.hostname in {"localhost", "127.0.0.1", "::1"}
 
 
+def _read_dotenv_var(var_name: str, dotenv_path: Path | None = None) -> str | None:
+    """Read `var_name` from a local `.env` file when not set in process environment."""
+    path = dotenv_path or (Path.cwd() / ".env")
+    if not path.is_file():
+        return None
+    for raw_line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export ") :].strip()
+        key, value = line.split("=", 1)
+        if key.strip() != var_name:
+            continue
+        cleaned = value.strip()
+        if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in {"'", '"'}:
+            cleaned = cleaned[1:-1]
+        return cleaned.strip() or None
+    return None
+
+
 class LLMClient:
     """Unified gateway for all ProveIt LLM requests."""
 
@@ -97,7 +118,9 @@ class LLMClient:
 
         resolved_key = api_key
         if resolved_key is None and preset.api_key_env:
-            resolved_key = os.environ.get(preset.api_key_env, "").strip() or None
+            resolved_key = os.environ.get(preset.api_key_env, "").strip() or _read_dotenv_var(
+                preset.api_key_env
+            )
         if preset.api_key_env and not resolved_key:
             raise LLMError(
                 f"Missing API key for provider {preset.name!r}: "
