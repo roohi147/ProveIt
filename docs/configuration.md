@@ -14,8 +14,8 @@ provider: gemini            # gemini | ollama | openai | anthropic
 local_only: false           # true refuses any non-localhost LLM endpoint
 
 models:
-  fast: gemini-2.5-flash-lite
-  strong: gemini-2.5-flash
+  fast: gemini-3.5-flash-lite
+  strong: gemini-3.8-flash
 
 pricing: {}                 # optional per-1M token overrides per model
 

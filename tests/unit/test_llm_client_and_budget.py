@@ -47,8 +47,13 @@ def test_defaults_yaml_loaded_without_hardcoded_models() -> None:
     )
     assert defaults.providers["ollama"].is_local is True
     assert defaults.providers["ollama"].supports_native_tools is False
-    assert defaults.pricing["gemini-2.5-flash"].input_per_1m_usd == 0.0
-    assert defaults.pricing["gpt-4o-mini"].output_per_1m_usd > 0.0
+    assert defaults.pricing["gemini-3.8-flash"].input_per_1m_usd == 0.0
+    assert defaults.pricing["gpt-6-luna"].output_per_1m_usd == pytest.approx(0.50)
+    assert defaults.pricing["gpt-6.2-sol"].output_per_1m_usd == pytest.approx(10.00)
+    assert defaults.pricing["claude-haiku-5-5"].input_per_1m_usd == pytest.approx(0.10)
+    assert defaults.pricing["claude-sonnet-5-5"].output_per_1m_usd == pytest.approx(10.00)
+    assert defaults.providers["ollama"].default_fast_model == "qwen2.5-coder:3b"
+    assert defaults.providers["ollama"].default_strong_model == "qwen3.5:4b"
 
 
 def test_budget_guard_stops_before_overspend() -> None:
@@ -162,8 +167,8 @@ def test_local_only_and_preset_construction(monkeypatch: pytest.MonkeyPatch) -> 
 
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     gem_client = LLMClient.from_preset("gemini")
-    assert gem_client.fast_model == "gemini-2.5-flash-lite"
-    assert gem_client.strong_model == "gemini-2.5-flash"
+    assert gem_client.fast_model == "gemini-3.5-flash-lite"
+    assert gem_client.strong_model == "gemini-3.8-flash"
 
 
 def test_prompt_registry_versioning_and_strict_vars(tmp_path: Path) -> None:

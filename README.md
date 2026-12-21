@@ -31,9 +31,10 @@ uvx --from proveit-ai proveit review --base main
 
 Or install the `proveit` CLI persistently via `pip install proveit-ai` (or `uv tool install proveit-ai`).
 
-100% offline with local Ollama (fits in 8 GB RAM):
+100% offline with local Ollama (fits comfortably in 8 GB RAM):
 
 ```bash
+ollama pull qwen2.5-coder:3b
 ollama pull qwen3.5:4b
 proveit ask "What happens if count <= 0?" --provider ollama --local-only
 ```

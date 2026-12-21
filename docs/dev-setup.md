@@ -63,8 +63,9 @@ make test
 ## 5. Recommended Local Ollama Models (8 GB RAM)
 Install Ollama on Windows or WSL2, then pull compact models that fit alongside OS + Docker memory:
 ```bash
-ollama pull qwen3.5:4b      # ~3.3 GB; fast default with native tool calling
-ollama pull qwen2.5-coder:7b  # ~4.7 GB; stronger local coding fallback (keep ctx <= 16k)
+ollama pull qwen2.5-coder:3b  # ~3.0 GB; fast coding default (comfortable 8 GB RAM headroom)
+ollama pull qwen3.5:4b        # ~3.3 GB; stronger general reasoning (fits in 8 GB RAM)
+# Optional if extra RAM free: ollama pull qwen2.5-coder:7b (~6.0 GB Q4_K_M)
 ```
 
 ## 6. Gemini Free-Tier Setup

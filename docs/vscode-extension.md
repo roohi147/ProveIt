@@ -16,9 +16,10 @@ Ask questions about your open repository with clickable verified citations and s
 ## Offline Mode (Ollama + Local ONNX Embeddings)
 
 No internet or API keys required:
-1. Pull a compact model in Ollama (fits in 8 GB RAM):
+1. Pull a compact model in Ollama (fits comfortably in 8 GB RAM alongside IDE + Docker):
    ```bash
-   ollama pull qwen2.5-coder:7b
+   ollama pull qwen2.5-coder:3b
+   ollama pull qwen3.5:4b
    ```
 2. In VS Code Settings:
    - `proveit.provider`: `ollama`

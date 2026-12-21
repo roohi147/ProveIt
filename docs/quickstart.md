@@ -23,7 +23,7 @@ proveit review --base main
 **Offline / local-only mode (Ollama, 8 GB RAM, \$0):**
 
 ```bash
-ollama pull qwen3.5:4b
+ollama pull qwen2.5-coder:3b
 proveit ask "Where is authentication handled?" --provider ollama --local-only
 ```
 

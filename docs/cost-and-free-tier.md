@@ -7,9 +7,9 @@ ProveIt was built and tested to stay comfortably within **$0 free-tier LLM budge
 | Role | Provider | Model | Cost | Notes |
 |---|---|---|---|---|
 | **Embeddings** | Local ONNX (`fastembed`) | `BAAI/bge-small-en-v1.5` | `$0.00` | Runs offline in ~290 MB RSS; zero API limits |
-| **Fast Routing / Entailment** | Gemini free tier | `gemini-2.5-flash-lite` | `$0.00` | High free-tier RPM/RPD quota |
-| **Strong Ask / Proof Synth** | Gemini free tier | `gemini-2.5-flash` | `$0.00` | Stronger multi-file & pytest synthesis |
-| **100% Offline Local** | Ollama | `qwen3.5:4b` / `qwen2.5-coder:7b` | `$0.00` | Fits in 8 GB RAM (`local_only: true`) |
+| **Fast Routing / Entailment** | Gemini free tier | `gemini-3.5-flash-lite` | `$0.00` | High free-tier RPM/RPD quota |
+| **Strong Ask / Proof Synth** | Gemini free tier | `gemini-3.8-flash` | `$0.00` | Stronger multi-file & pytest synthesis |
+| **100% Offline Local** | Ollama | `qwen2.5-coder:3b` / `qwen3.5:4b` | `$0.00` | ~3 GB RAM each; fits in 8 GB RAM (`local_only: true`) |
 
 ## Built-In Safeguards
 

@@ -10,6 +10,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from proveit.core.models import EvidenceLevel
+from proveit.llm.pricing import load_llm_defaults
 from proveit.review.models import DEFAULT_REVIEW_CATEGORIES, ReviewCategory
 
 
@@ -20,13 +21,25 @@ class UnverifiedPolicy(StrEnum):
     DROP = "drop"
 
 
+def _default_fast_model() -> str:
+    defaults = load_llm_defaults()
+    preset = defaults.providers[defaults.default_provider]
+    return preset.default_fast_model
+
+
+def _default_strong_model() -> str:
+    defaults = load_llm_defaults()
+    preset = defaults.providers[defaults.default_provider]
+    return preset.default_strong_model
+
+
 class ModelsSettings(BaseModel):
-    """Fast vs. strong model names (from config, never hardcoded in pipeline logic)."""
+    """Fast vs. strong model names (from `defaults.yml` / `.proveit.yml`, never hardcoded)."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    fast: str = "gemini-2.5-flash-lite"
-    strong: str = "gemini-2.5-flash"
+    fast: str = Field(default_factory=_default_fast_model)
+    strong: str = Field(default_factory=_default_strong_model)
 
 
 class RateLimitSettings(BaseModel):
