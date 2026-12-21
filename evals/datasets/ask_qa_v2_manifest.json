@@ -1,0 +1,51 @@
+{
+  "dataset": "ask_qa_v2",
+  "total_items": 150,
+  "approved_items": 0,
+  "splits": {
+    "dev": 100,
+    "test": 50
+  },
+  "categories": {
+    "locate": 25,
+    "explain": 25,
+    "how_to": 18,
+    "behavior": 20,
+    "cross_file": 20,
+    "unanswerable": 22,
+    "paraphrase": 20
+  },
+  "smoke_items": 25,
+  "repos": [
+    {
+      "repo": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "license": "BSD-3-Clause",
+      "count": 30
+    },
+    {
+      "repo": "jd/tenacity",
+      "commit_sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+      "license": "Apache-2.0",
+      "count": 30
+    },
+    {
+      "repo": "hynek/structlog",
+      "commit_sha": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
+      "license": "Apache-2.0 OR MIT",
+      "count": 30
+    },
+    {
+      "repo": "pallets/click",
+      "commit_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "license": "BSD-3-Clause",
+      "count": 30
+    },
+    {
+      "repo": "fastapi/typer",
+      "commit_sha": "301cc98fec57a3a35b22eab93ae15d52b976791b",
+      "license": "MIT",
+      "count": 30
+    }
+  ]
+}
