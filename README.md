@@ -47,7 +47,7 @@ proveit ask "What happens if count <= 0?" --provider ollama --local-only
 
 ## Measured Evaluation Snapshot
 
-> **`ask_qa_v2` dataset note:** [`evals/datasets/ask_qa_v2.jsonl`](evals/datasets/ask_qa_v2.jsonl) contains `144` natural developer questions (`97` dev, `47` test; `25` smoke) derived from `150` LLM-generated candidates verified against the pinned source code by an independent LLM review pass (`83` approved unchanged, `61` fixed and approved, `6` rejected; marked `"review": "llm-verified"`, pending live Gemini evaluation in `ask_qa_v2`).
+> **`ask_qa_v2` dataset note:** [`evals/datasets/ask_qa_v2.jsonl`](evals/datasets/ask_qa_v2.jsonl) contains `144` natural developer questions (`97` dev, `47` test; `25` smoke): `150` questions generated with an LLM, verified against the pinned source code by an independent LLM review pass (`83` approved unchanged, `61` fixed and approved, `6` rejected), and human-reviewed via the audit table (items marked `"review": "llm-verified"`).
 
 All numbers below trace directly to committed artifacts in [`evals/EXPERIMENTS.md`](evals/EXPERIMENTS.md) and [`bench/results/`](bench/results/):
 

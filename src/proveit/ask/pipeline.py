@@ -29,7 +29,14 @@ from proveit.ask.verifier import verify_ask_claims
 from proveit.codegraph.graph import CodeGraph
 from proveit.git.repo import GitRepo
 from proveit.llm.client import LLMClient
-from proveit.llm.models import ChatMessage, LLMRequest, MessageRole
+from proveit.llm.models import (
+    BudgetExceededError,
+    ChatMessage,
+    LLMRequest,
+    LocalOnlyViolationError,
+    MessageRole,
+    ProviderRateLimitError,
+)
 from proveit.llm.prompts import PromptRegistry
 from proveit.llm.structured import extract_json_payload
 from proveit.retrieval.pipeline import HybridRetriever
@@ -198,6 +205,8 @@ class AskEngine:
                 repaired_resp = self.llm_client.complete(repair_req)
                 repaired_payload = extract_json_payload(repaired_resp.content)
                 return DraftAskResponse.model_validate_json(repaired_payload)
+            except (ProviderRateLimitError, BudgetExceededError, LocalOnlyViolationError):
+                raise
             except Exception:
                 return DraftAskResponse(
                     answer_markdown="",

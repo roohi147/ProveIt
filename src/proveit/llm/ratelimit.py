@@ -93,11 +93,31 @@ def extract_retry_after_from_exc(exc: BaseException) -> tuple[int | None, float 
     return None, retry_after
 
 
+def is_daily_quota_error(exc: BaseException, retry_after: float | None = None) -> bool:
+    """Return True when a 429 indicates daily/project quota exhaustion rather than burst RPM."""
+    if retry_after is not None and retry_after > 60.0:
+        return True
+    msg = str(exc).lower()
+    daily_markers = (
+        "perday",
+        "requestsperday",
+        "generaterequestsperday",
+        "daily limit",
+        "quota exceeded for quota metric",
+        "limit: 0",
+    )
+    return any(m in msg for m in daily_markers)
+
+
 def is_retryable_exception(exc: BaseException) -> bool:
-    """Return True for HTTP 429, 5xx, timeouts, and transient connection errors."""
-    status_code, _ = extract_retry_after_from_exc(exc)
+    """Return True for transient 429 bursts, 5xx, timeouts, and connection errors."""
+    status_code, retry_after = extract_retry_after_from_exc(exc)
+    if status_code == 429:
+        return not is_daily_quota_error(exc, retry_after)
     if status_code is not None:
-        return status_code == 429 or 500 <= status_code < 600
+        return 500 <= status_code < 600
+    if "ratelimit" in type(exc).__name__.lower() and is_daily_quota_error(exc, retry_after):
+        return False
     name = type(exc).__name__
     return name in {
         "APITimeoutError",
@@ -128,9 +148,14 @@ def call_with_retries[T](
         except Exception as exc:
             status_code, retry_after = extract_retry_after_from_exc(exc)
             if attempt >= max_retries or not is_retryable_exception(exc):
-                if status_code == 429:
+                if status_code == 429 or "ratelimit" in type(exc).__name__.lower():
+                    kind = (
+                        "Daily quota exhausted"
+                        if is_daily_quota_error(exc, retry_after)
+                        else f"Rate limit (429) persisted after {attempt} retries"
+                    )
                     raise ProviderRateLimitError(
-                        f"Rate limit (429) persisted after {attempt} retries: {exc}",
+                        f"{kind}: {exc}",
                         retry_after_seconds=retry_after,
                     ) from exc
                 raise

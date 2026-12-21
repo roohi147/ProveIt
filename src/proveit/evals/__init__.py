@@ -19,6 +19,14 @@ from proveit.evals.judge import (
     LLMJudge,
     compute_judge_calibration,
 )
+from proveit.evals.live_eval import (
+    CalibrationSampleEntry,
+    LiveEvalCheckpointEntry,
+    LiveEvalRunStatus,
+    export_calibration_sample,
+    load_checkpoint_entries,
+    run_resumable_ask_eval,
+)
 from proveit.evals.metrics import (
     aggregate_metrics,
     bootstrap_ci,
@@ -52,6 +60,7 @@ from proveit.evals.runner import (
 )
 
 __all__ = [
+    "CalibrationSampleEntry",
     "ConfidenceInterval",
     "Difficulty",
     "EvalCategory",
@@ -64,6 +73,8 @@ __all__ = [
     "JudgeCalibrationReport",
     "JudgeVerdict",
     "LLMJudge",
+    "LiveEvalCheckpointEntry",
+    "LiveEvalRunStatus",
     "RetrievalEvalMode",
     "SemanticSweepReport",
     "SmokeGateThresholds",
@@ -78,12 +89,15 @@ __all__ = [
     "estimate_eval_requests",
     "evaluate_semantic_cache_thresholds",
     "evaluate_smoke_gate",
+    "export_calibration_sample",
     "format_run_report",
     "label_candidates_interactive",
+    "load_checkpoint_entries",
     "load_dataset",
     "load_eval_run",
     "percentile",
     "retrieval_config_for_mode",
+    "run_resumable_ask_eval",
     "run_retrieval_eval",
     "save_dataset",
     "save_eval_run",

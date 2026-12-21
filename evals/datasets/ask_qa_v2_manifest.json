@@ -15,6 +15,7 @@
   "total_items": 144,
   "approved_items": 144,
   "review": "llm-verified",
+  "human_reviewed": true,
   "splits": {
     "dev": 97,
     "test": 47
