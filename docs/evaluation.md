@@ -8,6 +8,7 @@ Every quality, latency, caching, memory, and review-accuracy claim in ProveIt tr
 
 | Artifact / Suite | Scope | Samples | Source Artifact |
 |---|---|---:|---|
+| `ask_qa_v2` (`dev` / `test` / `smoke`) | 5 OSS Python repos (`encode/httpx`, `fastapi/typer`, `jd/tenacity`, `hynek/structlog`, `pallets/click`) | `144` (`97` dev, `47` test, `25` smoke) | [ask_qa_v2.jsonl](https://github.com/roohi147/ProveIt/blob/main/evals/datasets/ask_qa_v2.jsonl) ([manifest](https://github.com/roohi147/ProveIt/blob/main/evals/datasets/ask_qa_v2_manifest.json)) |
 | `ask_qa_v1_candidates` (`dev`) | 5 OSS Python repos (`encode/httpx`, `fastapi/typer`, `jd/tenacity`, `hynek/structlog`, `pallets/click`) | `185` (`165` answerable, `20` unanswerable) | [baseline-dev-hybrid_rrf/metrics.json](https://github.com/roohi147/ProveIt/blob/main/evals/runs/baseline-dev-hybrid_rrf/metrics.json) |
 | `ask_qa_v1_candidates` (`test`, held-out) | Held-out split across the same 5 OSS Python repos | `89` (`79` answerable, `10` unanswerable) | [baseline-test-hybrid_rrf/metrics.json](https://github.com/roohi147/ProveIt/blob/main/evals/runs/baseline-test-hybrid_rrf/metrics.json) |
 | `ask_qa_v1_candidates` (`smoke`) | CI PR regression gate subset | `29` (`24` answerable, `5` unanswerable) | [smoke_baseline/metrics.json](https://github.com/roohi147/ProveIt/blob/main/evals/runs/smoke_baseline/metrics.json) |
@@ -16,7 +17,8 @@ Every quality, latency, caching, memory, and review-accuracy claim in ProveIt tr
 | Trust Score (`--hash-embed`, offline) | Per-repo Review + docstring Ask self-check on public OSS repos | `jd/tenacity` (`7` rev / `8` ask), `encode/httpx` (`7` rev / `8` ask) | [trust-jd_tenacity](https://github.com/roohi147/ProveIt/blob/main/bench/results/trust-jd_tenacity/trust_report.md), [trust-encode_httpx](https://github.com/roohi147/ProveIt/blob/main/bench/results/trust-encode_httpx/trust_report.md) |
 | 50k-Line Memory Benchmark | Windows 11 (Intel i7-1165G7, 8 GB RAM), `sqlalchemy` slice (`78` files, `4,676` AST chunks) | `50,615` LOC | [docs/dev-setup.md](dev-setup.md#7-measured-memory-footprint-50k-line-repo-benchmark) |
 
-> Candidate status: `ask_qa_v1_candidates.jsonl` contains 274 drafted items marked `approved: false` until human approval via `proveit eval label evals/datasets/ask_qa_v1_candidates.jsonl`.
+> **`ask_qa_v2` dataset curation:** Started from 150 natural developer questions generated with an LLM and verified against the pinned source code in `.proveit/eval_repos/` by an independent LLM review pass (`83` approved unchanged, `61` fixed and approved, `6` rejected; `144` items retained in `ask_qa_v2.jsonl` with `"review": "llm-verified"`, without manual `proveit eval label` human labeling).  
+> Candidate status (`ask_qa_v1`): `ask_qa_v1_candidates.jsonl` contains 274 drafted symbol-templated items marked `approved: false`.
 
 ---
 

@@ -1,50 +1,53 @@
 {
   "dataset": "ask_qa_v2",
-  "total_items": 150,
-  "approved_items": 0,
+  "candidates_total": 150,
+  "approved_unchanged": 83,
+  "fixed_and_approved": 61,
+  "rejected": 6,
+  "rejected_ids": [
+    "v2-click-par-03",
+    "v2-httpx-par-01",
+    "v2-structlog-exp-05",
+    "v2-tenacity-loc-05",
+    "v2-tenacity-xfl-02",
+    "v2-tenacity-xfl-04"
+  ],
+  "total_items": 144,
+  "approved_items": 144,
+  "review": "llm-verified",
   "splits": {
-    "dev": 100,
-    "test": 50
+    "dev": 97,
+    "test": 47
   },
   "categories": {
-    "locate": 25,
-    "explain": 25,
+    "locate": 24,
+    "explain": 24,
     "how_to": 18,
     "behavior": 20,
-    "cross_file": 20,
+    "cross_file": 18,
     "unanswerable": 22,
-    "paraphrase": 20
+    "paraphrase": 18
   },
   "smoke_items": 25,
   "repos": [
     {
       "repo": "encode/httpx",
-      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
-      "license": "BSD-3-Clause",
-      "count": 30
+      "count": 29
     },
     {
       "repo": "jd/tenacity",
-      "commit_sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
-      "license": "Apache-2.0",
-      "count": 30
+      "count": 27
     },
     {
       "repo": "hynek/structlog",
-      "commit_sha": "3403c4e52671e1945ba2cd354f5b69589c17ef38",
-      "license": "Apache-2.0 OR MIT",
-      "count": 30
+      "count": 29
     },
     {
       "repo": "pallets/click",
-      "commit_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
-      "license": "BSD-3-Clause",
-      "count": 30
+      "count": 29
     },
     {
       "repo": "fastapi/typer",
-      "commit_sha": "301cc98fec57a3a35b22eab93ae15d52b976791b",
-      "license": "MIT",
       "count": 30
     }
   ]

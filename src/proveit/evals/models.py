@@ -61,6 +61,7 @@ class EvalItem(BaseModel):
     difficulty: Difficulty = Difficulty.MEDIUM
     split: EvalSplit = EvalSplit.DEV
     approved: bool = False
+    review: str | None = None
     is_smoke: bool = False
     paraphrase_of: str | None = None
     expected_execution: str | None = None
